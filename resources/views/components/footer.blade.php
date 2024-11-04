@@ -6,14 +6,14 @@
           <p class="mb-4">Situs pemesanan barang</p>
           <p class="mb-2"><i class="fa fa-map-marker-alt text-warning me-3"></i>Jl. Sutan Jamil No.29, Gedong Meneng, Kec. Rajabasa, Kota Bandar Lampung, Lampung</p>
           <p class="mb-2"><i class="fa fa-envelope text-warning me-3"></i>ydhrl2010@gmail.com</p>
-          <p class="mb-0"><i class="fa fa-phone-alt text-warning me-3"></i>(0721) 705020</p>
+          <p class="mb-0"><i class="fas fa-phone text-warning me-3"></i>(0721) 705020</p>
       </div>
       <div class="col-lg-8 col-md-12">
           <div class="row">
               <div class="col-md-4 mb-5">
                   <h5 class="text-secondary text-decoration-none text-uppercase mb-4">Quick Shop</h5>
                   <div class="d-flex flex-column justify-content-start">
-                      <a class="text-secondary text-decoration-none mb-2" href="#"><i class="fa fa-angle-right me-2"></i>Home</a>
+                      <a class="text-secondary text-decoration-none mb-2" href="#"><i class="fas fa-angle-right me-2"></i>Home</a>
                       <a class="text-secondary text-decoration-none mb-2" href="#"><i class="fa fa-angle-right me-2"></i>Products</a>
                       <a class="text-secondary text-decoration-none" href="#"><i class="fa fa-angle-right me-2"></i>Contact Us</a>
                       <a class="text-secondary text-decoration-none" href="#"><i class="fa fa-angle-right me-2"></i>Privacy Policy</a>

@@ -20,6 +20,18 @@
         <!-- Cart Start -->
         <div class="container-fluid">
             <div class="row px-xl-5">
+                @if (session('error'))
+                    <div class="alert alert-icon alert-danger alert-dismissible" role="alert">
+                        <i class="fas fa-info me-2" aria-hidden="true"></i>
+                        {{ session('error') }}
+                    </div>
+                @endif
+                @if (session('success'))
+                    <div class="alert alert-icon alert-success alert-dismissible" role="alert">
+                        <i class="fas fa-check me-2" aria-hidden="true"></i>
+                        {{ session('success') }}
+                    </div>
+                @endif
                 <div class="col-lg-8 table-responsive mb-5">
                     <table class="table table-light table-borderless table-hover text-center mb-0">
                         <thead class="table-dark">
@@ -49,7 +61,7 @@
                                                     <i class="fa fa-minus"></i>
                                                 </button>
                                             </div>
-                                            <input type="number" name="quantity" class="form-control bg-light border-0 text-center" value="{{ $cart->quantity }}">
+                                            <input type="number" name="quantity" class="form-control bg-light border-0 text-center" value="{{ $cart->quantity > $cart->item->stock ? $cart->item->stock : $cart->quantity }}">
                                             <div class="input-group-btn">
                                                 <button type="submit" value='1' class="btn btn-warning rounded-0 btn-plus" name="plus">
                                                     <i class="fa fa-plus"></i>
@@ -83,15 +95,16 @@
                             </div>
                             <div class="d-flex justify-content-between">
                                 <h6 class="font-weight-medium">Shipping</h6>
-                                <h6>Rp{{ number_format($subtotal * 0.05,2, ',', '.') }}</h6>
+                                <h6>Rp{{ number_format(0,2, ',', '.') }}</h6>
                             </div>
                         </div>
                         <div class="pt-2">
                             <div class="d-flex justify-content-between mt-2">
                                 <h5>Total</h5>
-                                <h5>Rp{{ number_format($subtotal + $subtotal * 0.05,2, ',', '.') }}</h5>
+                                <h5>Rp{{ number_format($subtotal + 0,2, ',', '.') }}</h5>
                             </div>
-                            <form action="/carts/checkout" method="post" onsubmit="{{ !auth()->check() ? 'return authAlert(this);' : ($subtotal ? 'return cartAlert(this);' : 'return alert("tidak ada data!")') }}">
+                            <form action="/carts/checkout" method="post">
+                                {{-- onsubmit="{{ !auth()->check() ? 'return authAlert(this);' : ($subtotal ? 'return cartAlert(this);' : 'return alert("tidak ada data!")') }}" --}}
                             {{ csrf_field() }}
                                 <button class="btn btn-block btn-warning rounded-0 font-weight-bold my-3 py-3">Proceed To Checkout</button>
                             </form>

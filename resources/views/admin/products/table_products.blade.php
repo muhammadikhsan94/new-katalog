@@ -34,16 +34,16 @@
           <td class="py-2 front">
             <div class="btn-group dropend pointer" role="button">
               <div class="bg-transparent" data-bs-toggle="dropdown">
-                <i class="bi bi-three-dots-vertical"></i>
+                <i class="fas fa-three-dots-vertical"></i>
               </div>
               <ul class="dropdown-menu">
                 <!-- Dropdown menu links -->
-                <li><a class="dropdown-item" href="/admin/products/show/{{ $item->id }}"><i class="bi bi-eye-fill me-2"></i> Detail</a></li>
-                <li><a class="dropdown-item" href="/admin/products/edit/{{ $item->id }}"><i class="bi bi-pen-fill me-2"></i> Edit</a></li>
+                <li><a class="dropdown-item" href="/admin/products/show/{{ $item->id }}"><i class="fas fa-eye-fill me-2"></i> Detail</a></li>
+                <li><a class="dropdown-item" href="/admin/products/edit/{{ $item->id }}"><i class="fas fa-pen-fill me-2"></i> Edit</a></li>
                 @if ($item->sold == 0)
-                  <li><a class="dropdown-item" onclick=deleteAlert("/admin/products/delete/{{ $item->id }}")><i class="bi bi-trash3-fill me-2"></i> Delete</a></li>
+                  <li><a class="dropdown-item" onclick=deleteAlert("/admin/products/delete/{{ $item->id }}")><i class="fas fa-trash3-fill me-2"></i> Delete</a></li>
                 @else
-                  <li><a class="dropdown-item" onclick='failedAlert()'><i class="bi bi-trash3-fill me-2"></i> Delete</a></li>
+                  <li><a class="dropdown-item" onclick='failedAlert()'><i class="fas fa-trash3-fill me-2"></i> Delete</a></li>
                 @endif
               </ul>
             </div>

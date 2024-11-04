@@ -13,7 +13,7 @@
       </tr>
     </thead>
     <tbody class="">
-      <a href="/admin/categories/create"> <button class="btn btn-warning rounded-0 px-3 float-end mb-3"><i class="bi bi-plus-lg"></i><span class="ms-2">Add Category</span></button></a>
+      <a href="/admin/categories/create"> <button class="btn btn-warning rounded-0 px-3 float-end mb-3"><i class="fas fa-plus-lg"></i><span class="ms-2">Add Category</span></button></a>
       @foreach ($data as $item)
         <tr role="button">
             @if(!is_null($item->photo_url))
@@ -28,17 +28,17 @@
             <td class="py-3 front">
                 <div class="btn-group dropend pointer" role="button">
                 <div class="bg-transparent" data-bs-toggle="dropdown">
-                    <i class="bi bi-three-dots-vertical"></i>
+                    <i class="fas fa-three-dots-vertical"></i>
                 </div>
                 <ul class="dropdown-menu">
                     <!-- Dropdown menu links -->
-                    <li><a class="dropdown-item" href="/admin/categories/show/{{ $item->id }}"><i class="bi bi-eye-fill me-2"></i> Detail</a></li>
-                    <li><a class="dropdown-item" href="/admin/categories/edit/{{ $item->id }}"><i class="bi bi-pen-fill me-2"></i> Edit</a></li>
+                    <li><a class="dropdown-item" href="/admin/categories/show/{{ $item->id }}"><i class="fas fa-eye-fill me-2"></i> Detail</a></li>
+                    <li><a class="dropdown-item" href="/admin/categories/edit/{{ $item->id }}"><i class="fas fa-pen-fill me-2"></i> Edit</a></li>
                     <li class="dropdown-divider"></li>
                     <form action="/admin/categories/delete/{{ $item->id }}" method="post">
                         {{ csrf_field() }}
                         {{ method_field('DELETE') }}
-                        <li><button class="dropdown-item text-danger" type="submit" onclick="return confirm('Yakin ingin menghapus kategori berikut?')"><i class="bi bi-trash-fill me-2"></i> Delete</button></li>
+                        <li><button class="dropdown-item text-danger" type="submit" onclick="return confirm('Yakin ingin menghapus kategori berikut?')"><i class="fas fa-trash-fill me-2"></i> Delete</button></li>
                     </form>
                 </ul>
                 </div>

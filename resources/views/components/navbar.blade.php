@@ -46,19 +46,19 @@
           @else
           <li class="nav-item me-2 text-center my-auto">
             <a id="wishlist" class="nav-link" aria-current="page" href="/wishlist">
-                <i class="bi bi-heart fs-5"></i>
+                <i class="fas fa-heart fs-5"></i>
                 <span>Wishlist</span>
             </a>
           </li>
           <li class="nav-item me-2 text-center">
             <a id="cart" class="nav-link" href="/cart">
-                <i class="bi bi-cart3 fs-5"></i>
+                <i class="fas fa-shopping-cart fs-5"></i>
                 <span>Cart</span>
             </a>
           </li>
           <li class="nav-item me-2 text-center me-3">
             <a id="orders" class="nav-link" href="/orders">
-                <i class="bi bi-truck fs-5"></i>
+                <i class="fas fa-truck fs-5"></i>
                 <span>Orders</span>
             </a>
           </li>
@@ -70,9 +70,9 @@
 
               <ul class="dropdown-menu">
                 <li><a class="dropdown-item">Hi, {{ Auth::user()->name }} </a></li>
-                <li><a class="dropdown-item" href="/profile"> <i class="bi bi-person-circle me-2"></i> Profil</a></li>
-                <li><a class="dropdown-item" href="/setting"> <i class="bi bi-gear me-2"></i> Setting</a></li>
-                <li><a class="dropdown-item" href="/auth/logout"> <i class="bi bi-box-arrow-left me-2"></i> Logout</a></li>
+                <li><a class="dropdown-item" href="/profile"> <i class="fas fa-person-circle me-2"></i> Profil</a></li>
+                <li><a class="dropdown-item" href="/setting"> <i class="fas fa-gear me-2"></i> Setting</a></li>
+                <li><a class="dropdown-item" href="/auth/logout"> <i class="fas fa-box-arrow-left me-2"></i> Logout</a></li>
               </ul>
             </div>
           </li>

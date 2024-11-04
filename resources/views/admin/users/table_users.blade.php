@@ -15,7 +15,7 @@
       </tr>
     </thead>
     <tbody class="">
-      <a href="/admin/users/create"> <button class="btn btn-warning rounded-0 px-3 float-end mb-3"><i class="bi bi-plus-lg"></i><span class="ms-2">Add User</span></button></a>
+      <a href="/admin/users/create"> <button class="btn btn-warning rounded-0 px-3 float-end mb-3"><i class="fas fa-plus-lg"></i><span class="ms-2">Add User</span></button></a>
       @foreach ($users as $user)
         <tr role="button">
 
@@ -29,12 +29,12 @@
           <td class="py-3 front">
             <div class="btn-group dropend pointer" role="button">
               <div class="bg-transparent" data-bs-toggle="dropdown">
-                <i class="bi bi-three-dots-vertical"></i>
+                <i class="fas fa-three-dots-vertical"></i>
               </div>
               <ul class="dropdown-menu">
                 <!-- Dropdown menu links -->
-                <li><a class="dropdown-item" href="/admin/users/show/{{ $user->id }}"><i class="bi bi-eye-fill me-2"></i> Detail</a></li>
-                <li><a class="dropdown-item" href="/admin/users/edit/{{ $user->id }}"><i class="bi bi-pen-fill me-2"></i> Edit</a></li>
+                <li><a class="dropdown-item" href="/admin/users/show/{{ $user->id }}"><i class="fas fa-eye-fill me-2"></i> Detail</a></li>
+                <li><a class="dropdown-item" href="/admin/users/edit/{{ $user->id }}"><i class="fas fa-pen-fill me-2"></i> Edit</a></li>
               </ul>
             </div>
           </td>

@@ -7,7 +7,7 @@
   <div class="position-sticky pt-3 sidebar-sticky">
     <ul class="nav flex-column">
       <div class="text-center">
-        <i class="bi bi-speedometer2 text-light fs-1"></i>
+        <i class="fas fa-speedometer2 text-light fs-1"></i>
         <p class="text-light">E-KATALOG ADMIN</p>
       </div>
       <hr class="me-3 ms-3 mb-2 text-light">

@@ -12,9 +12,14 @@
             <div class="card-body">
                 @if (session('success'))
                     <div class="alert alert-icon alert-success alert-dismissible" role="alert">
-                        <i class="fe fe-check mr-2" aria-hidden="true"></i>
-                        <button type="button" class="close" data-dismiss="alert"></button>
+                        <i class="fas fa-check me-2" aria-hidden="true"></i>
                         {{ session('success') }}
+                    </div>
+                @endif
+                @if (session('error'))
+                    <div class="alert alert-icon alert-danger alert-dismissible" role="alert">
+                        <i class="fas fa-info me-2" aria-hidden="true"></i>
+                        {{ session('error') }}
                     </div>
                 @endif
 

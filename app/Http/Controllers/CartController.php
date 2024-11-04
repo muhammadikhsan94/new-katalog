@@ -26,6 +26,13 @@ class CartController extends Controller
         ]);
     }
     public function addToCart(Request $request) {
+        $product = \App\Models\Item::findOrFail($request->item_id);
+
+        if($product->stock < $request->quantity) {
+            session()->flash('error', 'Produk "'.$product->name.'" hanya tersedia '.$product->stock.' pcs');
+            return redirect("/products/show/$request->item_id");
+        }
+
         $itemExist = DB::table('carts')
             ->where('user_id', Auth::user()->id)
             ->where('item_id', $request->item_id)
@@ -37,7 +44,8 @@ class CartController extends Controller
             DB::table('carts')->where('id', $itemExist[0]->id)->update([
                 'quantity' => $count,
             ]);
-            return redirect("/products/show/$request->item_id");
+            session()->flash('success', 'Produk berhasil ditambahkan ke keranjang!');
+            return redirect("/cart");
         }
         DB::table('carts')->insert([
             'id' => $request->id,
@@ -48,23 +56,35 @@ class CartController extends Controller
             'updated_at' => Carbon::now()->format('Y-m-d H:i:s'),
         ]);
 
-        return redirect("/products/show/$request->item_id");
+        session()->flash('success', 'Produk berhasil ditambahkan ke keranjang!');
+        return redirect("/cart");
     }
     public function updateCart(Request $request) {
+        $product = \App\Models\Item::findOrFail($request->item_id);
+
+        if($product->stock < $request->quantity) {
+            session()->flash('error', 'Produk "'.$product->name.'" hanya tersedia '.$product->stock.' pcs');
+            return redirect("/cart");
+        }
+
         $item = DB::table('carts')
-        ->where('user_id', Auth::user()->id)
-        ->where('item_id', $request->item_id)
-        ->get();
+            ->where('user_id', Auth::user()->id)
+            ->where('item_id', $request->item_id)
+            ->get();
+
         $count = (int)$request->quantity;
+
         if(!isset($request->minus) && !isset($request->plus)) {
             $count += 1;
         }
+
         if (sizeof($item)) {
             DB::table('carts')->where('id', $item[0]->id)->update([
                 'quantity' => $count,
             ]);
             return redirect("/cart");
         }
+
         return redirect("/cart");
     }
     public function deleteCart(Request $request) {
@@ -78,10 +98,19 @@ class CartController extends Controller
 
     public function checkout() {
         $items = DB::table('carts')
-        ->where('user_id', Auth::user()->id)
-        ->get();
+            ->where('user_id', Auth::user()->id)
+            ->get();
 
         foreach ($items as $item) {
+            $product = \App\Models\Item::findOrFail($item->item_id);
+
+            if($product->stock < $item->quantity) {
+                session()->flash('error', 'Oops! Produk "'.$product->name.'" hanya tersedia '.$product->stock.' pcs');
+                return redirect("/cart");
+            }
+        }
+
+        foreach($items AS $item) {
             DB::table('orders')->insert([
                 'item_id' => $item->item_id,
                 'user_id' => $item->user_id,
@@ -90,13 +119,15 @@ class CartController extends Controller
                 'created_at' => Carbon::now()->format('Y-m-d H:i:s'),
                 'updated_at' => Carbon::now()->format('Y-m-d H:i:s'),
             ]);
+            $product = \App\Models\Item::findOrFail($item->item_id);
             DB::table('items')->where('id', $item->item_id)->update([
-                'sold' => DB::raw('sold') + $item->quantity,
-                'stock' => DB::raw('stock') - $item->quantity
+                'sold' => $product->sold + $item->quantity,
+                'stock' => $product->stock - $item->quantity
             ]);
             DB::table('carts')->where('id', $item->id)->delete();
         }
 
-        return redirect("/cart");
+        session()->flash('success', 'Produk berhasil ditambahkan ke keranjang!');
+        return redirect("/orders");
     }
 }

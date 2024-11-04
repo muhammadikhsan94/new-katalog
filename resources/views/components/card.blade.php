@@ -5,7 +5,7 @@
       <div class="card-body p-2 placeholder-wave">
         <p class="card-title placeholder">{{ mb_strimwidth($item->name, 0, 56, "...") }}</p>
         <div class="">
-          <i class="bi bi-star-fill text-warning float-start placeholder me-2"></i><p class="placeholder">{{ $item->rating }}</p>
+          <i class="fas fa-star-fill text-warning float-start placeholder me-2"></i><p class="placeholder">{{ $item->rating }}</p>
         </div>
         <p class="card-price mb-1 placeholder placeholder-lg w-75"> <span class="">Rp</span>{{ number_format($item->price, 2, ',', '.') }}</p>
         <p class="text-secondary card-sold placeholder placeholder-xs w-75 ">

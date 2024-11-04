@@ -67,7 +67,7 @@
                     </tbody>
                 </table>
                 <div class="float-right">
-                    <a href="/admin/users/edit/{{ $user->id }}"><button type="button" class="btn btn-primary"><i class="bi bi-pen-fill"></i> Edit</button></a>
+                    <a href="/admin/users/edit/{{ $user->id }}"><button type="button" class="btn btn-primary"><i class="fas fa-pen-fill"></i> Edit</button></a>
                 </div>
             </div>
         </div>

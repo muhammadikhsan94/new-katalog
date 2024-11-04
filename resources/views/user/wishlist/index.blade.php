@@ -22,7 +22,7 @@
               exit;
             @endphp --}}
             {{-- @if (sizeof($wishlists)) --}}
-              @foreach ($wishlists as $wl)        
+              @foreach ($wishlists as $wl)
                 <div class="col-md-2 col-6 mt-3 mx-0" aria-hidden="true">
                   <div class="card border-1 border-light shadow-sm position-relative" role="button" onclick="redirectTo('/products/show/{{ $wl->item->id }}')">
                     <img src="{{ $wl->item->photo }}" height="200px" class="card-img-top placeholder" alt="...">
@@ -30,7 +30,7 @@
                       <p class="placeholder">{{ mb_strimwidth($wl->item->name, 0, 40, "...") }}</p>
 
                       <div class="">
-                        <i class="bi bi-star-fill text-warning float-start placeholder me-2"></i><p class="placeholder">{{ $wl->item->rating }}</p> 
+                        <i class="fas fa-star-fill text-warning float-start placeholder me-2"></i><p class="placeholder">{{ $wl->item->rating }}</p>
                       </div>
 
                       <p class="card-price mb-1 placeholder placeholder-lg w-75"> <span class="">Rp</span>{{ number_format($wl->item->price, 2, ',', '.') }}</p>
@@ -54,7 +54,7 @@
                       </form>
                       </td>
                     </div>
-                  </div>  
+                  </div>
                 </div>
               @endforeach
             {{-- @endif --}}

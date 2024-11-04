@@ -3,6 +3,12 @@
     <!-- Shop Detail Start -->
     <div class="container pb-5 mt-lg-4">
         <div class="row">
+            @if (session('error'))
+                <div class="alert alert-icon alert-danger alert-dismissible" role="alert">
+                    <i class="fas fa-info me-2" aria-hidden="true"></i>
+                    {{ session('error') }}
+                </div>
+            @endif
             <div class="col-lg-5 mb-30">
                 <div class="swiper mySwiper placeholder-glow bg-white">
                     <div class="swiper-wrapper" role="button">
@@ -25,7 +31,7 @@
                 <div class="h-100 bg-white p-4">
                     <h3>{{ $item->name }}</h3>
                     <div class="d-flex mb-3">
-                        <div class="text-warning mr-2">
+                        <div class="text-warning me-2">
                             <small class="fas fa-star"></small>
                             <small class="fas fa-star"></small>
                             <small class="fas fa-star"></small>
@@ -39,7 +45,8 @@
                     <div class="container-fluid">
                         <div class="row">
                             <div class="col">
-                                <form class="" action="/carts/add" method="POST" onsubmit="{{ auth()->check() ? 'return cartAlert(this);' : 'return authAlert(this);'}}">
+                                <form class="" action="/carts/add" method="POST">
+                                    {{-- onsubmit="{{ auth()->check() ? 'return cartAlert(this);' : 'return authAlert(this);'}}" --}}
                                     {{ csrf_field() }}
                                     <input type="hidden" name="user_id" value="{{ Auth::user()->id ?? null }}">
                                     <input type="hidden" name="item_id" value="{{ $item->id }}">
@@ -50,7 +57,7 @@
                                                     <i class="fa fa-minus"></i>
                                                 </button>
                                             </div>
-                                            <input type="text" class="form-control bg-light border-0 text-center" id="quantity" name="quantity" value="1" min="1">
+                                            <input type="text" class="form-control bg-light border-0 text-center" id="quantity" name="quantity" value="1" min="1" max="{{ $item->stock }}" required>
                                             <div class="input-group-btn">
                                                 <button class="btn btn-warning rounded-0 btn-plus" type="button" onclick="let current = $('#quantity').val(); $('#quantity').val(parseInt(current)+1);">
                                                     <i class="fa fa-plus"></i>
@@ -74,7 +81,7 @@
                     </div>
 
                     <div class="d-flex pt-2">
-                        <strong class="text-dark mr-2">Share on:</strong>
+                        <strong class="text-dark me-2">Share on:</strong>
                         <div class="d-inline-flex">
                             <a class="text-dark px-2" href="">
                                 <i class="fab fa-facebook-f"></i>
@@ -186,27 +193,29 @@
             <hr width="70px">
             <div class="row">
                 @foreach ($related as $item)
-                    <div class="col-lg-3">
-                        <div class="product-item bg-white">
-                            <div class="product-img position-relative overflow-hidden">
-                                <img class="w-100 h-100" src="{{ $item->photo }}" alt="Image">
-                            </div>
-                            <div class="text-center py-4">
-                                <a class="h6 text-decoration-none text-truncate text-black" href="">{{ mb_strimwidth($item->name, 0, 26, "...") }}</a>
-                                <div class="d-flex align-items-center justify-content-center mt-2">
-                                    <h5>Rp{{ number_format($item->price,2, ',', '.') }}</h5>
+                    <a href="/products/show/{{$item->id}}">
+                        <div class="col-lg-3">
+                            <div class="product-item bg-white">
+                                <div class="product-img position-relative overflow-hidden">
+                                    <img class="w-100 h-100" src="{{ $item->photo }}" alt="Image">
                                 </div>
-                                <div class="d-flex align-items-center justify-content-center mb-1">
-                                    <small class="fa fa-star text-warning mr-1"></small>
-                                    <small class="fa fa-star text-warning mr-1"></small>
-                                    <small class="fa fa-star text-warning mr-1"></small>
-                                    <small class="fa fa-star text-warning mr-1"></small>
-                                    <small class="fa fa-star-half text-warning mr-1"></small>
-                                    <small>({{ $item->sold }})</small>
+                                <div class="text-center py-4">
+                                    <a class="h6 text-decoration-none text-truncate text-black" href="">{{ mb_strimwidth($item->name, 0, 26, "...") }}</a>
+                                    <div class="d-flex align-items-center justify-content-center mt-2">
+                                        <h5>Rp{{ number_format($item->price,2, ',', '.') }}</h5>
+                                    </div>
+                                    <div class="d-flex align-items-center justify-content-center mb-1">
+                                        <small class="fa fa-star text-warning mr-1"></small>
+                                        <small class="fa fa-star text-warning mr-1"></small>
+                                        <small class="fa fa-star text-warning mr-1"></small>
+                                        <small class="fa fa-star text-warning mr-1"></small>
+                                        <small class="fa fa-star-half text-warning mr-1"></small>
+                                        <small>({{ $item->sold }})</small>
+                                    </div>
                                 </div>
                             </div>
                         </div>
-                    </div>
+                    </a>
                 @endforeach
             </div>
         </div>
