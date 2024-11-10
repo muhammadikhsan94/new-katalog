@@ -8,6 +8,7 @@ use App\Http\Controllers\UserController;
 use App\Http\Controllers\WishlistController;
 use App\Http\Controllers\CategoriesController;
 use App\Http\Controllers\ReviewController;
+use App\Http\Controllers\UnitController;
 use App\Models\Banner;
 use App\Models\Item;
 use GuzzleHttp\Client;
@@ -34,7 +35,7 @@ Route::get('/', function () {
     return view('home', [
         'route' => Request::route()->getName(),
         'title' => 'E-KATALOG',
-        'items' => DB::table('items')->where('soft_delete',0)->paginate(12),
+        'items' => DB::table('items')->where('soft_delete',0)->where('stock','>',0)->paginate(12),
         'category' => \App\Models\Categories::with('items')->where('soft_delete',0)->orderBy('title')->get(),
         'banners' => Banner::where('soft_delete',0)->get(),
     ]);
@@ -57,8 +58,8 @@ Route::get('/products/{params}', function(string $params) {
         'param' => $params,
     ]);
 });
-Route::get('/products/show/{id}', [ItemController::class, 'detail']);
-Route::post('/products/review', [ReviewController::class, 'store']);
+Route::get('/products/show/{id}', [ItemController::class, 'detail'])->name('review.detail');
+Route::post('/products/review', [ReviewController::class, 'store'])->name('review.store');
 
 Route::controller(AuthController::class)->prefix('/auth')->group(function (){
     Route::post('/register', 'register');
@@ -74,6 +75,9 @@ Route::middleware(['auth', 'authorization:customer'])->group(function() {
     Route::post('/update', [UserController::class, 'userUpdate']);
 
     Route::get('/orders', [OrderController::class, 'userShow']);
+    Route::get('/orders/{id}', [OrderController::class, 'orderShow'])->name('order.cust.show');
+    Route::get('/orders/changeStatus/{id}/{status}', [OrderController::class, 'changeStatus'])->name('order.cust.changeStatus');
+    Route::post('/orders/{id}/payment', [OrderController::class, 'paymentOrder'])->name('order.cust.payment');
 
     Route::get('/cart', [CartController::class, 'index']);
     Route::post('/carts/add', [CartController::class, 'addToCart']);
@@ -112,7 +116,9 @@ Route::middleware(['auth', 'authorization:admin'])->prefix('/admin')->group(func
     });
     Route::controller(OrderController::class)->prefix('/orders')->group(function() {
         Route::get('/', 'index');
-        Route::get('/changeStatus/{id}/{status}', 'changeStatus');
+        Route::get('/{id}', [OrderController::class, 'orderShow'])->name('order.admin.show');
+        Route::get('/changeStatus/{id}/{status}', 'changeStatus')->name('order.admin.changeStatus');
+        Route::get('/items/{id}/outOfStock', 'outOfStock')->name('order.admin.outOfStock');
     });
     Route::controller(CategoriesController::class)->prefix('/categories')->group(function() {
         Route::get('/', 'index');
@@ -123,6 +129,8 @@ Route::middleware(['auth', 'authorization:admin'])->prefix('/admin')->group(func
         Route::post('/store', 'store');
         Route::get('/delete/{id}', 'delete');
     });
+
+    Route::resource('unit', UnitController::class);
 
     // Route::controller(CategoriesController::class)->prefix('/categories')->group(function() {
     //     Route::get('/', 'index');

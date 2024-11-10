@@ -43,7 +43,7 @@
                                     <td class="py-3" onclick=redirectTo("/admin/categories/show/{{ $item->id }}")>{{ $item->title }}</td>
                                     <td class="py-3" onclick=redirectTo("/admin/categories/show/{{ $item->id }}")>{{ $item->created_at }}</td>
                                     <td class="py-3" onclick=redirectTo("/admin/categories/show/{{ $item->id }}")>{{ $item->updated_at }}</td>
-                                    <td class="py-3" onclick=redirectTo("/admin/categories/show/{{ $item->id }}")>{{ $item->creator->name }}</td>
+                                    <td class="py-3" onclick=redirectTo("/admin/categories/show/{{ $item->id }}")>{{ $item->creator->name ?? "-" }}</td>
                                     <td class="py-2 front">
                                         <div class="btn-group" role="group">
                                             <button id="btnGroupDrop1" type="button" class="btn btn-primary btn-sm dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">

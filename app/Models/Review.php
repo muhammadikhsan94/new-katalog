@@ -13,11 +13,16 @@ class Review extends Model
     public $timestamps = true;
 
     protected $fillable = [
-        'order_id', 'photo_url', 'review','rating','soft_delete', 'creator_id','updater_id'
+        'order_id', 'photo_url', 'review','rating','soft_delete', 'creator_id','updater_id','item_id'
     ];
 
     public function user()
     {
         return $this->belongsTo(User::class, 'creator_id');
+    }
+
+    public function item()
+    {
+        return $this->belongsTo(Item::class, 'item_id');
     }
 }

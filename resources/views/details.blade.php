@@ -1,7 +1,7 @@
 @extends('layouts.global')
 @section('content_home')
     <!-- Shop Detail Start -->
-    <div class="container pb-5 mt-lg-4">
+    <div class="container pb-4 mt-lg-4">
         <div class="row">
             @if (session('error'))
                 <div class="alert alert-icon alert-danger alert-dismissible" role="alert">
@@ -30,23 +30,17 @@
             <div class="col-lg-7 h-auto">
                 <div class="h-100 bg-white p-4">
                     <h3>{{ $item->name }}</h3>
-                    <div class="d-flex mb-3">
-                        <div class="text-warning me-2">
-                            <small class="fas fa-star"></small>
-                            <small class="fas fa-star"></small>
-                            <small class="fas fa-star"></small>
-                            <small class="fas fa-star-half-alt"></small>
-                            <small class="far fa-star"></small>
-                        </div>
-                        <small class="pt-1 ms-1">({{ $item->reviewer }}) Reviews / {{$item->sold}} Sold</small>
+                    <div class="d-flex align-items-center mb-3">
+                        <small class="fa fa-star text-warning me-1"></small>
+                        <small class="me-1">{{ $item->rating }}</small>
+                        <small>({{ $item->sold }})</small>
                     </div>
-                    <h3 class="font-weight-semi-bold mb-4">Rp{{ number_format($item->price,2, ',', '.') }}</h3>
+                    <h3 class="font-weight-semi-bold mb-4">Rp{{ number_format((auth()->check() && auth()->user()->a_koperasi == 1 ? $item->price - $item->discount_koperasi : $item->price),2, ',', '.') }}</h3>
                     <p class="mb-4">Stock: {{ $item->stock }} Pcs</p>
                     <div class="container-fluid">
                         <div class="row">
                             <div class="col">
-                                <form class="" action="/carts/add" method="POST">
-                                    {{-- onsubmit="{{ auth()->check() ? 'return cartAlert(this);' : 'return authAlert(this);'}}" --}}
+                                <form class="" action="/carts/add" method="POST" onsubmit="{{ auth()->check() ? '' : 'return authAlert(this);'}}">
                                     {{ csrf_field() }}
                                     <input type="hidden" name="user_id" value="{{ Auth::user()->id ?? null }}">
                                     <input type="hidden" name="item_id" value="{{ $item->id }}">
@@ -159,9 +153,10 @@
         <div class="row mt-lg-4">
             <div class="col">
                 <div class="bg-white p-xl-5">
-                    <h4 class="mb-3">Reviews</h4>
+                    <h2 class="text-uppercase fs-5 text-secondary">Reviews</h2>
+                    <hr width="70px">
                     <h6 class="mb-4">{{ $item->reviewer }} review for {{ $item->name }}</h6>
-                    @foreach ($reviews as $review)
+                    @forelse ($reviews as $review)
                     <hr class="text-muted">
                         <div class="media">
                             <img src="/storage/images/person-dummy.jpg" alt="Image" class="img-fluid mr-3 mt-1" style="width: 45px;">
@@ -177,7 +172,11 @@
                                 <p>{!! $review->review !!}</p>
                             </div>
                         </div>
-                    @endforeach
+                    @empty
+                    <div class="media">
+                        <h4 class="text-muted">TIDAK ADA REVIEW</h4>
+                    </div>
+                    @endforelse
                     {{ $reviews->links() }}
                 </div>
             </div>
@@ -187,35 +186,39 @@
 
 
     <!-- Products Start -->
-    <div class="container py-5">
+    <div class="container">
         <div class="bg-white p-xl-5">
             <h2 class="text-uppercase fs-5 text-secondary">Related Product</h2>
             <hr width="70px">
             <div class="row">
                 @foreach ($related as $item)
-                    <a href="/products/show/{{$item->id}}">
-                        <div class="col-lg-3">
-                            <div class="product-item bg-white">
-                                <div class="product-img position-relative overflow-hidden">
-                                    <img class="w-100 h-100" src="{{ $item->photo }}" alt="Image">
+                    <div class="col-md-2 col-6 mt-3 mx-0" aria-hidden="true">
+                        <div class="card border-1 border-light shadow-sm position-relative" role="button" onclick="redirectTo('/products/show/{{ $item->id }}')">
+                            <img src="{{ $item->photo }}" height="200px" class="card-img-top placeholder" alt="...">
+                            <div class="card-body p-2 placeholder-wave">
+                                <span class="placeholder">{{ mb_strimwidth($item->name, 0, 56, "...") }}</span>
+                                <div class="d-flex align-items-center">
+                                    <small class="fa fa-star text-warning me-1"></small>
+                                    <small class="me-1">{{ $item->rating }}</small>
+                                    <small>({{ $item->sold }})</small>
                                 </div>
-                                <div class="text-center py-4">
-                                    <a class="h6 text-decoration-none text-truncate text-black" href="">{{ mb_strimwidth($item->name, 0, 26, "...") }}</a>
-                                    <div class="d-flex align-items-center justify-content-center mt-2">
-                                        <h5>Rp{{ number_format($item->price,2, ',', '.') }}</h5>
-                                    </div>
-                                    <div class="d-flex align-items-center justify-content-center mb-1">
-                                        <small class="fa fa-star text-warning mr-1"></small>
-                                        <small class="fa fa-star text-warning mr-1"></small>
-                                        <small class="fa fa-star text-warning mr-1"></small>
-                                        <small class="fa fa-star text-warning mr-1"></small>
-                                        <small class="fa fa-star-half text-warning mr-1"></small>
-                                        <small>({{ $item->sold }})</small>
-                                    </div>
-                                </div>
+                                <p class="card-price mb-1 placeholder placeholder-lg w-75">
+                                    <span class="">Rp</span>
+                                    {{ number_format($item->price, 2, ',', '.') }}
+                                </p>
+                                <p class="text-secondary card-sold placeholder placeholder-xs w-75 ">
+                                    @if ($item->sold > 20000)20.000+
+                                    @elseif ($item->sold > 10000)10.000+
+                                    @elseif ($item->sold > 5000)5.000+
+                                    @elseif ($item->sold > 2000)2.000+
+                                    @elseif ($item->sold > 1000)1.000+
+                                    @else {{ $item->sold }}
+                                    @endif
+                                    Total Terjual
+                                </p>
                             </div>
                         </div>
-                    </a>
+                    </div>
                 @endforeach
             </div>
         </div>

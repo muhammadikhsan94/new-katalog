@@ -11,8 +11,7 @@ use Illuminate\Support\Facades\DB;
 class CartController extends Controller
 {
     public function index() {
-        $carts = Cart::with(['Item', 'User'])->where('user_id', Auth::user()->id)
-        ->get();
+        $carts = Cart::with(['Item', 'User'])->where('user_id', Auth::user()->id)->get();
         // $carts = DB::table('carts')
         //     ->where('user_id', Auth::user()->id)
         //     ->get();
@@ -20,8 +19,10 @@ class CartController extends Controller
         foreach ($carts as $cart) {
             $subtotal += $cart->item->price * $cart->quantity;
         }
+        $payment = \App\Models\Payment::where('soft_delete',0)->orderBy('id')->get();
         return view('user.cart.index', [
             'carts' => $carts,
+            'payment' => $payment,
             'subtotal' => $subtotal,
         ]);
     }
@@ -37,8 +38,7 @@ class CartController extends Controller
             ->where('user_id', Auth::user()->id)
             ->where('item_id', $request->item_id)
             ->get();
-            // var_dump(sizeof($itemExist));
-            // exit;
+
         if (sizeof($itemExist)) {
             $count = $itemExist[0]->quantity + (int)$request->quantity;
             DB::table('carts')->where('id', $itemExist[0]->id)->update([
@@ -96,10 +96,15 @@ class CartController extends Controller
         return redirect("/cart");
     }
 
-    public function checkout() {
+    public function checkout(Request $request) {
         $items = DB::table('carts')
             ->where('user_id', Auth::user()->id)
             ->get();
+
+        $subtotal = 0;
+        $discount = 0;
+        $total = 0;
+        $tahun = date('Y');
 
         foreach ($items as $item) {
             $product = \App\Models\Item::findOrFail($item->item_id);
@@ -108,23 +113,43 @@ class CartController extends Controller
                 session()->flash('error', 'Oops! Produk "'.$product->name.'" hanya tersedia '.$product->stock.' pcs');
                 return redirect("/cart");
             }
+
+            $subtotal += ($item->quantity * $product->price);
+            $discount += auth()->user()->a_koperasi == 1 ? ($item->quantity * $product->discount_koperasi) : 0;
         }
 
+        if($request->bank) {
+            $bank = \App\Models\Payment::findOrFail($request->bank);
+        }
+
+        $getYear = \App\Models\Order::whereYear('created_at', $tahun)->count();
+
+        $order = \App\Models\Order::create([
+            'invoice' => 'INV-'.$tahun.sprintf("%04d", ($getYear+1)),
+            'user_id' => $item->user_id,
+            'status' => 0,
+            'subtotal' => $subtotal,
+            'discount' => $discount,
+            'total' => ($subtotal - $discount),
+            'pengiriman' => $request->pengiriman,
+            'pembayaran' => $request->pembayaran == 'transfer' ? 'transfer ('.$bank->bank.' - '.$bank->no_rekening.')' : $request->pembayaran,
+            'created_at' => Carbon::now()->format('Y-m-d H:i:s'),
+            'updated_at' => Carbon::now()->format('Y-m-d H:i:s'),
+        ]);
+
         foreach($items AS $item) {
-            DB::table('orders')->insert([
+            $product = \App\Models\Item::findOrFail($item->item_id);
+            \App\Models\ItemOrder::create([
+                'order_id' => $order->id,
                 'item_id' => $item->item_id,
-                'user_id' => $item->user_id,
                 'quantity' => $item->quantity,
-                'status' => 'pending',
+                'harga' => $product->price,
+                'soft_delete' => 0,
                 'created_at' => Carbon::now()->format('Y-m-d H:i:s'),
                 'updated_at' => Carbon::now()->format('Y-m-d H:i:s'),
             ]);
-            $product = \App\Models\Item::findOrFail($item->item_id);
-            DB::table('items')->where('id', $item->item_id)->update([
-                'sold' => $product->sold + $item->quantity,
-                'stock' => $product->stock - $item->quantity
-            ]);
-            DB::table('carts')->where('id', $item->id)->delete();
+
+            \App\Models\Cart::where('id', $item->id)->delete();
         }
 
         session()->flash('success', 'Produk berhasil ditambahkan ke keranjang!');

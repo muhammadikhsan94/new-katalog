@@ -9,30 +9,30 @@
     $(document).ready( function () {
         $('#table-data').DataTable({
             processing: true,
-            // "language": {
-            //     "decimal":        "",
-            //     "emptyTable":     "Tidak ada data pada tabel",
-            //     "info":           "Menampilkan _START_ sampai _END_ dari _TOTAL_ total data",
-            //     "infoEmpty":      "Tidak ada yang ditampilkan",
-            //     "infoFiltered":   "(Terfilter dari  _MAX_ total entitas)",
-            //     "infoPostFix":    "",
-            //     "thousands":      ",",
-            //     "lengthMenu":     "Menampilkan _MENU_ entitas",
-            //     "loadingRecords": "Loading...",
-            //     "processing":     "Sedang dalam proses...",
-            //     "search":         "Pencarian:",
-            //     "zeroRecords":    "Tidak ada data yang cocok",
-            //     "paginate": {
-            //         "first":      "Pertama",
-            //         "last":       "Terakhir",
-            //         "next":       "Selanjutnya",
-            //         "previous":   "Sebelumnya"
-            //     },
-            //     "aria": {
-            //         "sortAscending":  ": activate to sort column ascending",
-            //         "sortDescending": ": activate to sort column descending"
-            //     }
-            // }
+            "language": {
+                "decimal":        "",
+                "emptyTable":     "Tidak ada data pada tabel",
+                "info":           "Menampilkan _START_ sampai _END_ dari _TOTAL_ total data",
+                "infoEmpty":      "Tidak ada yang ditampilkan",
+                "infoFiltered":   "(Terfilter dari  _MAX_ total entitas)",
+                "infoPostFix":    "",
+                "thousands":      ",",
+                "lengthMenu":     "Menampilkan _MENU_ entitas",
+                "loadingRecords": "Loading...",
+                "processing":     "Sedang dalam proses...",
+                "search":         "Pencarian:",
+                "zeroRecords":    "Tidak ada data yang cocok",
+                "paginate": {
+                    "first":      "Pertama",
+                    "last":       "Terakhir",
+                    "next":       "Selanjutnya",
+                    "previous":   "Sebelumnya"
+                },
+                "aria": {
+                    "sortAscending":  ": activate to sort column ascending",
+                    "sortDescending": ": activate to sort column descending"
+                }
+            }
         } );
     });
 </script>

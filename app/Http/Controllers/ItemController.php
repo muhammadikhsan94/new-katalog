@@ -34,8 +34,25 @@ class ItemController extends Controller
     }
     public function detail(string $id)
     {
-        $items = Item::with('category','order.reviews')->where('id', $id)->where('soft_delete',0)->orderBy('name')->first();
-        $order = \App\Models\Order::where('soft_delete',0)->where('item_id', $id)->pluck('id');
+        $items = DB::SELECT("
+            SELECT
+                i.*
+            FROM
+                items AS i
+                LEFT JOIN item_orders AS io ON io.item_id = i.id AND io.soft_delete = 0
+                LEFT JOIN orders AS o ON o.id = io.order_id AND o.soft_delete = 0 AND o.status = 3
+                LEFT JOIN reviews AS r ON r.order_id = o.id AND r.soft_delete = 0
+            WHERE
+                i.id = '".$id."'
+                AND i.soft_delete = 0
+        ");
+        if(is_null($items)) {
+            session()->flash('error', 'Data tidak ditemukan!');
+            return redirect('/');
+        } else {
+            $items = $items[0];
+        }
+        $order = \App\Models\ItemOrder::where('soft_delete',0)->where('item_id', $id)->pluck('order_id');
         $reviews = \App\Models\Review::with('user')->whereIn('order_id', $order)->where('soft_delete',0)->orderBy('created_at')->paginate(3);
         $related = Item::where('category_id', $items->category_id)->where('soft_delete',0)->inRandomOrder()->limit(4)->get();
 
@@ -52,10 +69,10 @@ class ItemController extends Controller
     public function create() {
         $category = \App\Models\Categories::where('soft_delete',0)->orderBy('title')->get();
         return view('admin.products.create',
-        [
-            'category' => $category,
-            'countPendingOrders' => OrderController::pendingOrders(),
-        ]
+            [
+                'category' => $category,
+                'countPendingOrders' => OrderController::pendingOrders(),
+            ]
         );
     }
 
@@ -75,6 +92,7 @@ class ItemController extends Controller
             'description' => $request->description,
             'stock' => $request->stock,
             'price' => $request->price,
+            'discount_koperasi' => $request->discount_koperasi,
             'photo' => "/storage/images/products/{$newName}",
             'category_id' => $request->category_id,
             'created_at' => Carbon::now()->format('Y-m-d H:i:s'),
@@ -89,9 +107,19 @@ class ItemController extends Controller
     // delete products
     public function delete(string $id)
 	{
-        $item = DB::table('items')->where('id', $id);
-        $item->delete();
-		return redirect('/admin/products/page/1');
+        $item = Item::findOrFail($id);
+        if(!$item) {
+            session()->flash('error', 'Produk tidak ditemukan!');
+        } else {
+            $item->update(
+                [
+                    'soft_delete' => 1,
+                    'updated_at' => auth()->user()->id
+                ]
+            );
+            session()->flash('success', 'Berhasil menghapus produk!');
+        }
+		return redirect()->back();
 	}
 
     // edit products
@@ -108,11 +136,10 @@ class ItemController extends Controller
 
     // update products
     public function update(Request $request) {
-
-        $oldImage = $request->file('photo');
+        $oldImage = $request->photo;
         $newImage = $request->file('newPhoto');
         $imgUrl = $oldImage;
-        if ($newImage != NULL) {
+        if (!empty($newImage)) {
             $date = Carbon::now()->format('Ymd_His');
             $extension = $newImage->getClientOriginalExtension();
             $newName = "IMG_$date.$extension";
@@ -125,6 +152,7 @@ class ItemController extends Controller
             'stock' => $request->stock,
             'category_id' => $request->category_id,
             'price' => $request->price,
+            'discount_koperasi' => $request->discount_koperasi,
             'photo' => $imgUrl,
             'updated_at' => Carbon::now()->format('Y-m-d H:i:s'),
             'creator_id' => auth()->user()->id

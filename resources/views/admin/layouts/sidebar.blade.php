@@ -32,3 +32,9 @@
         <p>Users</p>
     </a>
 </li>
+<li class="nav-item">
+    <a href="{{ url('/admin/unit') }}" class="nav-link {{ request()->is('admin/unit*') ? 'active' : '' }}">
+        <i class="nav-icon fas fa-cog"></i>
+        <p>Unit</p>
+    </a>
+</li>

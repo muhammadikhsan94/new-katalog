@@ -16,6 +16,9 @@ class Item extends Model
     public function variants() {
         return $this->hasMany(ItemVariant::class);
     }
+    public function ItemOrder() {
+        return $this->hasMany(ItemOrder::class, 'item_id');
+    }
     public function category() {
         return $this->belongsTo(Categories::class, 'category_id');
     }

@@ -57,12 +57,8 @@
                                                 <a class="dropdown-item" href="/admin/products/show/{{ $item->id }}"><i class="fas fa-eye mr-2"></i> Detail</a>
                                                 <a class="dropdown-item" href="/admin/products/edit/{{ $item->id }}"><i class="fas fa-pen mr-2"></i> Edit</a>
                                                 <div class="dropdown-divider"></div>
-                                                @if ($item->sold == 0)
-                                                    <a class="dropdown-item text-danger" onclick=deleteAlert("/admin/products/delete/{{ $item->id }}")><i class="fas fa-trash-alt mr-2"></i> Delete</a>
-                                                @else
-                                                    <a class="dropdown-item text-danger" onclick='failedAlert()'><i class="fas fa-trash-alt mr-2"></i> Delete</a>
-                                                @endif
-                                            </ul>
+                                                <a class="dropdown-item text-danger" href="/admin/products/delete/{{ $item->id }}" onclick="return confirm('Apakah anda yakin ingin menghapus produk berikut ?')"><i class="fas fa-trash-alt mr-2"></i> Delete</a>
+                                            </div>
                                         </div>
                                     </td>
                                 </tr>

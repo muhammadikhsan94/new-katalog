@@ -1,8 +1,8 @@
 <div class="container pt-5">
-    <h2 class="text-uppercase fs-5 text-secondary">Categories</h2>
+    <h2 class="text-uppercase fs-5 text-secondary">KATEGORI</h2>
     <hr width="70px">
     <div class="row pb-3">
-        @foreach ($category as $item)
+        @forelse ($category as $item)
             <div class="col-lg-4 col-md-4 col-sm-6 pb-1">
                 <a class="text-decoration-none text-secondary" href="{{ url('products/'.$item->title) }}">
                     <div class="cat-item d-flex bg-white align-items-center mb-4">
@@ -16,6 +16,10 @@
                     </div>
                 </a>
             </div>
-        @endforeach
+        @empty
+        <div class="col" aria-hidden="true">
+            <h4 class="text-muted">TIDAK ADA KATEGORI</h4>
+        </div>
+        @endforelse
     </div>
 </div>

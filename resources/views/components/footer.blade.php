@@ -55,9 +55,7 @@
   <div class="row border-top mx-xl-5 py-4" style="border-color: rgba(256, 256, 256, .1) !important;">
       <div class="col-md-6 px-xl-0">
           <p class="mb-md-0 text-center text-md-left text-secondary text-decoration-none">
-              &copy; <a class="text-warning text-decoration-none" href="#">E-KATALOGshop.com</a>. All Rights Reserved. Designed
-              by
-              <a class="text-warning text-decoration-none" href="https://htmlcodex.com">Risky Kurniawan</a>
+              &copy; <a class="text-warning text-decoration-none" href="#">E-KATALOG</a>. All Rights Reserved
           </p>
       </div>
       <div class="col-md-6 px-xl-0 text-center text-md-right">

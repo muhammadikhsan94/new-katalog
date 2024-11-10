@@ -10,6 +10,7 @@
     <!--   Font Awesome -->
     <link rel="stylesheet" href="{{ asset('master_template/plugins/fontawesome-free/css/all.min.css') }}" />
     <link rel="stylesheet" href="{{ asset('master_template/plugins/sweetalert2/sweetalert2.min.css') }}" />
+    <link rel="stylesheet" href="{{ asset('build/assets/app.0e982a4e.css') }}" />
 
     <!-- Link     Swiper's CSS -->
     <link
@@ -28,6 +29,7 @@
     <script src="{{ asset('js/swiper-bundle.min.js') }}"></script>
     <script src="{{ asset('master_template/plugins/sweetalert2/sweetalert2.all.min.js') }}"></script>
     <script src="{{ asset('master_template/plugins/jquery/jquery.min.js') }}"></script>
+    <script src="{{ asset('build/assets/app.3def9732.js') }}"></script>
 
     <script>
       // Product Quantity

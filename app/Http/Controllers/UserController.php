@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Order;
 use App\Models\User;
+use App\Models\Unit;
 use Illuminate\Http\Request;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Auth;
@@ -27,8 +28,10 @@ class UserController extends Controller
 
     public function create()
     {
+        $unit = Unit::where('soft_delete',0)->orderBy('id')->get();
         return view('admin.users.create',
             [
+                'unit' => $unit,
                 'countPendingOrders' => OrderController::pendingOrders(),
             ]
         );
@@ -54,14 +57,16 @@ class UserController extends Controller
 
         if($request->password == $request->confirm_password){
             User::create([
-            'photo' => $request->photo ? '/storage/images/'.$namaFile : null,
-            'name' => $request->name,
-            'username' => $request->username,
-            'email' => $request->email,
-            'address' => '-',
-            'password' => md5($request->password),
-            'role' => $request->role,
-        ]);
+                'photo' => $request->photo ? '/storage/images/'.$namaFile : null,
+                'name' => $request->name,
+                'username' => $request->username,
+                'email' => $request->email,
+                'address' => '-',
+                'password' => \Hash::make($request->password),
+                'role' => $request->role,
+                'id_unit' => $request->id_unit,
+                'a_koperasi' => is_null($request->id_unit) ? 0 : 1
+            ]);
             session()->flash('success', 'Berhasil Membuat Akun!');
             return redirect('/admin/users');
         } else{
@@ -73,7 +78,7 @@ class UserController extends Controller
 
     public function show(string $id)
     {
-        $user = DB::table('users')->where('soft_delete',0)->where('id', $id)->first();
+        $user = User::with('unit')->where('soft_delete',0)->where('id', $id)->first();
         if(!$user) {
             session()->flash('error', 'Data tidak ditemukan!');
             return redirect()->back();
@@ -93,22 +98,22 @@ class UserController extends Controller
             session()->flash('error', 'Data tidak ditemukan!');
             return redirect()->back();
         }
+        $unit = Unit::where('soft_delete',0)->orderBy('id')->get();
 
         return view('admin.users.update', [
             'user' => $user,
+            'unit' => $unit,
             'countPendingOrders' => OrderController::pendingOrders(),
         ]);
     }
 
     // update products
     public function update(Request $request) {
-        // $oldImage = $request->photo;
-        // $newImage = $request->newPhoto;
-        $oldImage = $request->file('photo');
+        $oldImage = $request->photo;
         $newImage = $request->file('newPhoto');
         $imgUrl = $oldImage;
-        if ($newImage != NULL) {
 
+        if (!empty($newImage)) {
             $date = Carbon::now()->format('Ymd_His');
 
             $extension = $newImage->getClientOriginalExtension();
@@ -117,8 +122,6 @@ class UserController extends Controller
             $imgUrl = "/storage/images/users/{$newName}";
         }
 
-        // echo $imgUrl;
-        // exit;
         if ($request->new_password || $request->confirm_new_password ) {
             if($request->new_password == $request->confirm_new_password){
                 DB::table('users')->where('id', $request->id)->update([
@@ -126,7 +129,7 @@ class UserController extends Controller
                         'photo' => $imgUrl,
                         'email' => $request->email,
                         'address' => $request->address,
-                        'password' => md5($request->new_password),
+                        'password' => \Hash::make($request->new_password),
                         'updated_at' => Carbon::now()->format('Y-m-d H:i:s'),
                     ]);
                     return redirect('/admin/users');
@@ -137,6 +140,7 @@ class UserController extends Controller
             DB::table('users')->where('id', $request->id)->update([
                 'name' => $request->name,
                 'photo' => $imgUrl,
+                'id_unit' => $request->id_unit,
                 'email' => $request->email,
                 'address' => $request->address,
                 'updated_at' => Carbon::now()->format('Y-m-d H:i:s'),
@@ -163,19 +167,19 @@ class UserController extends Controller
 
     public function userSetting()
     {
+        $unit = Unit::where('soft_delete',0)->orderBy('id')->get();
         return view('user.setting.index', [
+            'unit' => $unit,
             'user' => Auth::user(),
         ]);
     }
 
     public function userUpdate(Request $request) {
-        // $oldImage = $request->photo;
-        // $newImage = $request->newPhoto;
-        $oldImage = $request->file('photo');
+        $oldImage = $request->oldPhoto;
         $newImage = $request->file('newPhoto');
         $imgUrl = $oldImage;
-        if ($newImage != NULL) {
 
+        if (!empty($newImage)) {
             $date = Carbon::now()->format('Ymd_His');
 
             $extension = $newImage->getClientOriginalExtension();
@@ -191,7 +195,7 @@ class UserController extends Controller
                         'photo' => $imgUrl,
                         'email' => $request->email,
                         'address' => $request->address,
-                        'password' => md5($request->new_password),
+                        'password' => \Hash::make($request->new_password),
                         'updated_at' => Carbon::now()->format('Y-m-d H:i:s'),
                     ]);
                     return redirect('/profile');

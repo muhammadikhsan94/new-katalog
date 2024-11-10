@@ -52,7 +52,7 @@ class UserControllerAPI extends Controller
                 DB::table('users')->where('id', $request->id)->update([
                         'name' => $request->name,
                         'email' => $request->email,
-                        'password' => md5($request->new_password),
+                        'password' => \Hash::make($request->new_password),
                         'updated_at' => Carbon::now()->format('Y-m-d H:i:s'),
                     ]);
                     return redirect('/admin/users');

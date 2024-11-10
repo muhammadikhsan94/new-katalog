@@ -17,6 +17,9 @@ class User extends Authenticatable
     public function Cart() {
         return $this->hasMany(Cart::class);
     }
+    public function unit() {
+        return $this->belongsTo(Unit::class, 'id_unit');
+    }
 
     use HasApiTokens, HasFactory, Notifiable;
 
@@ -33,6 +36,8 @@ class User extends Authenticatable
         'password',
         'address',
         'role',
+        'id_unit',
+        'a_koperasi'
     ];
 
     /**

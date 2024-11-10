@@ -45,17 +45,15 @@
                             <td>{{ $user->address }}</td>
                         </tr>
                         <tr>
-                            <th scope="row">Email verified at</th>
-                            <td>{{ $user->email_verified_at }}</td>
-                        </tr>
-                        <tr>
-                            <th scope="row">Remember Token</th>
-                            <td>{{ $user->remember_token }}</td>
-                        </tr>
-                        <tr>
                             <th scope="row">Role</th>
                             <td>{{ ucfirst($user->role) }}</td>
                         </tr>
+                        @if($user->a_koperasi == 1)
+                        <tr>
+                            <th scope="row">Unit</th>
+                            <td>{{ $user->unit->name }}</td>
+                        </tr>
+                        @endif
                         <tr>
                             <th scope="row">Created at</th>
                             <td>{{ $user->created_at }}</td>

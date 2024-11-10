@@ -33,13 +33,15 @@
     @include('components.categories')
   </div>
   <div class="container text-justify pt-5">
-    <h2 class="text-uppercase fs-5 text-secondary">Featured Products</h2>
+    <h2 class="text-uppercase fs-5 text-secondary">PRODUK PILIHAN</h2>
     <hr width="70px">
     <div class="row justify-content-sm-center">
       @include('components.card')
+      @if($items->count() > 0)
       <div class="w-100 text-end mt-3 mb-3 me-2">
         <a href="/products" class="text-secondary">Lihat selengkapnya...</a>
       </div>
+      @endif
     </div>
   </div>
   <div class="container pt-5">

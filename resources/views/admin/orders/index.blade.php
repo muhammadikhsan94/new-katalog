@@ -27,40 +27,51 @@
                     <table class="table table-striped table-hover" id="table-data" style="width: 100% !important">
                         <thead>
                             <tr>
-                                <th scope="col">Item</th>
-                                <th scope="col">User</th>
-                                <th scope="col">Quantity</th>
-                                <th scope="col">Total Price</th>
-                                <th scope="col">Date Transaction</th>
-                                <th scope="col">Update at</th>
-                                <th scope="col">Status</th>
-                                <th scope="col"></th>
+                                <th>User</th>
+                                <th>Quantity</th>
+                                <th>Total Price</th>
+                                <th>Date Transaction</th>
+                                <th>Updater Name</th>
+                                <th>Status</th>
+                                <th width="15%"></th>
                             </tr>
                         </thead>
                         <tbody>
                             @foreach ($orders as $order)
                                 <tr>
-                                    <td><a class="link-dark" href="/admin/products/show/{{ $order->item->id }}">{{ mb_strimwidth($order->item->name, 0, 60, "...") }}</a></td>
                                     <td><a class="link-dark" href="/admin/users/show/{{ $order->user->id }}">{{ $order->user->username }}</a></td>
-                                    <td>{{ $order->quantity }}</td>
-                                    @php
-                                        $totalPrice = $order->item->price * $order->quantity;
-                                        @endphp
-                                    <td>Rp{{ number_format($totalPrice,2, ',', '.') }}</td>
-                                    <td>{{ $order->created_at }}</td>
-                                    <td>{{ $order->updated_at }}</td>
-                                    @if ($order->status == 'success')
-                                        <th class="py-3 text-success">{{ $order->status }}</th>
-                                    @elseif (($order->status == 'pending') )
-                                        <th class="py-3 text-dark">{{ $order->status }}</th>
-                                    @else
-                                        <th class="py-3 text-danger">{{ $order->status }}</th>
-                                    @endif
-                                    <td>
-                                        @if ($order->status == 'pending')
-                                            <a name="status" class="btn btn-link" onclick="alert('/admin/orders/changeStatus/{{ $order->id }}/success')"><i class="fas fa-check fa-lg text-success"></i> </a>
-                                            <a name="status" class="border-0 bg-transparent btn" onclick="alert('/admin/orders/changeStatus/{{ $order->id }}/failed')"><i class="fas fa-times fa-lg text-danger"></i> </a>
+                                    <td>{{ array_sum(array_column($order->items->toArray(), 'quantity')) }}</td>
+                                    <td>Rp{{ number_format($order->total,2, ',', '.') }}</td>
+                                    <td>{{ TglWaktuIndonesia($order->created_at) }}</td>
+                                    <td>{{ $order->updater->name ?? "-" }}</td>
+                                    @if ($order->status == 4)
+                                        <td class="py-3 text-success font-italic">Pesanan Selesai</td>
+                                    @elseif (($order->status == 1) )
+                                        @if(is_null($order->payment_photo))
+                                        <td class="py-3 text-warning font-italic">Menunggu Pembayaran</td>
+                                        @else
+                                        <td class="py-3 text-warning font-italic">Menunggu Validasi Pembayaran</td>
                                         @endif
+                                    @elseif (($order->status == 2) )
+                                        <td class="py-3 text-primary font-italic">Pesanan Sedang Dikemas</td>
+                                    @elseif (($order->status == 3) )
+                                        <td class="py-3 text-info font-italic">Pesanan Dalam Proses Pengiriman</td>
+                                    @elseif (($order->status == 0) )
+                                        <td class="py-3 text-dark font-italic">Menunggu Verifikasi</td>
+                                    @else
+                                        <td class="py-3 text-danger font-italic">Pesanan Dibatalkan</td>
+                                    @endif
+                                    <td class="text-center">
+                                        @if ($order->status == 0)
+                                        <a name="status" class="border-0 bg-transparent btn" href="{{ route('order.admin.changeStatus', [$order->id, 'failed']) }}" onclick="return confirm('Apakah anda ingin membatalkan pesanan berikut ?')" title="Batalkan" alt="Batalkan"><i class="fas fa-times fa-lg text-danger"></i> </a>
+                                        @endif
+                                        @if ($order->status == 2)
+                                        <a name="status" class="border-0 bg-transparent btn" href="{{ route('order.admin.changeStatus', [$order->id, 'shipping']) }}" onclick="return confirm('Apakah anda ingin pesanan dalam proses pengiriman ?')" title="Kirim" alt="Kirim"><i class="fas fa-shipping-fast fa-lg text-info"></i> </a>
+                                        @endif
+                                        @if ($order->status == 3)
+                                        <a name="status" class="border-0 bg-transparent btn" href="{{ route('order.admin.changeStatus', [$order->id, 'success']) }}" onclick="return confirm('Apakah anda yakin pesanan telah diterima customer ?')" title="Kirim" alt="Kirim"><i class="fas fa-check fa-lg text-success"></i> </a>
+                                        @endif
+                                        <a name="status" class="border-0 bg-transparent btn" href="{{ route('order.admin.show', $order->id) }}" title="Show" alt="Show"><i class="fas fa-eye fa-lg text-primary"></i> </a>
                                     </td>
                                 </tr>
                             @endforeach

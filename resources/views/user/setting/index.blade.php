@@ -30,18 +30,32 @@
         <label for="Address" class="form-label">Address</label>
         <textarea class="form-control" id="Address" name="address" placeholder="Address" rows="3"> {{ $user->address }} </textarea>
       </div>
+      @if($user->a_koperasi == 1)
       <div class="mb-3">
-        <label for="email_verified_at" class="form-label">Email Verified at</label>
-        <input class="form-control" id="email_verified_at" type="text" placeholder="-" value="{{ $user->email_verified_at }}" aria-label="Disabled input email_verified_at" disabled>
+          <label for="Unit" class="form-label">Unit</label>
+          <select id="Unit" class="form-select mb-5" name="id_unit" aria-label="Default select example">
+              <option value="" selected disabled>Pilih</option>
+              @foreach ($unit as $item)
+                  <option value="{{ $item->id }}" {{ $item->id == $user->id_unit ? 'selected' : '' }}>{{ $item->name }}</option>
+              @endforeach
+          </select>
       </div>
-      <input type="hidden" name="password" value="{{ $user->password }}">
-      <div class="mb-3">
-        <label for="new_password" class="form-label">New Password <small>(ignore if not change password)</small></label>
-        <input type="password" class="form-control" id="new_password" name="new_password" placeholder="New Password">
-      </div>
-      <div class="mb-3">
-        <label for="confirm_new_password" class="form-label">Confirm New Password</label>
-        <input type="password" class="form-control" id="confirm_new_password" name="confirm_new_password" placeholder="Confirm New Password">
+      @endif
+      <hr class="py-3">
+      <div class="row">
+        <div class="col">
+            <input type="hidden" name="password" value="{{ $user->password }}">
+            <div class="mb-3">
+              <label for="new_password" class="form-label">New Password <small>(ignore if not change password)</small></label>
+              <input type="password" class="form-control" id="new_password" name="new_password" placeholder="New Password">
+            </div>
+        </div>
+        <div class="col">
+            <div class="mb-3">
+              <label for="confirm_new_password" class="form-label">Confirm New Password</label>
+              <input type="password" class="form-control" id="confirm_new_password" name="confirm_new_password" placeholder="Confirm New Password">
+            </div>
+        </div>
       </div>
       <button type="submit" class="btn btn-success float-end">Submit</button>
     </form>

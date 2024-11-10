@@ -47,6 +47,10 @@
                             <label for="price" class="form-label">Price</label>
                             <input type="number" class="form-control" id="price" name="price" value="{{ $item->price }}" placeholder="Price">
                         </div>
+                        <div class="col">
+                            <label for="name" class="form-label">Discount Member Koperasi<sup class="text-danger">*</sup></label>
+                            <input type="number" class="form-control" id="discount_koperasi" name="discount_koperasi" placeholder="Discount" value="{{ $item->discount_koperasi }}" required>
+                        </div>
                     </div>
                     <div class="form-group">
                         <label for="description" class="form-label">Description</label>

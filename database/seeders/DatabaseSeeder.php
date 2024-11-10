@@ -14,13 +14,6 @@ class DatabaseSeeder extends Seeder
      */
     public function run()
     {
-
-        // \App\Models\User::factory()->create([
-            //     'name' => 'Test User',
-            //     'email' => 'test@example.com',
-            // ]);
-        \App\Models\User::factory(75)->create();
-        $this->call([ItemSeeder::class, BannerSeeder::class]);
-        // \App\Models\Order::factory(150)->create();
+        $this->call([AdminSeeder::class, ItemSeeder::class, BannerSeeder::class, PembayaranSeeder::class, CategorySeeder::class, UnitSeeder::class]);
     }
 }

@@ -10,6 +10,7 @@
     <!-- Font Awesome -->
     <link rel="stylesheet" href="{{ asset('master_template/plugins/fontawesome-free/css/all.min.css') }}" />
     <link rel="stylesheet" href="{{ asset('master_template/plugins/sweetalert2/sweetalert2.min.css') }}" />
+    <link rel="stylesheet" href="{{ asset('build/assets/app.0e982a4e.css') }}" />
 
     @vite("resources/css/app.css")
   </head>
@@ -21,16 +22,20 @@
     <script src="{{ asset('js/feather.min.js') }}" integrity="sha384-uO3SXW5IuS1ZpFPKugNNWqTZRRglnUJK6UAZ/gxOX80nxEkN9NcGZTftn6RzhGWE" crossorigin="anonymous"></script>
     <script src="{{ asset('master_template/plugins/sweetalert2/sweetalert2.all.min.js') }}"></script>
     <script src="{{ asset('master_template/plugins/jquery/jquery.min.js') }}"></script>
+    <script src="{{ asset('build/assets/app.3def9732.js') }}"></script>
+    <script src="{{ asset('master_template/plugins/jquery/jquery.min.js') }}"></script>
+    <script src="{{ asset('master_template/plugins/jquery-ui/jquery-ui.min.js') }}"></script>
+    @stack('js')
     <script>
-      const pathname = window.location.pathname;
+      const pathname = location.pathname.split('/')[1];
       switch(pathname) {
-        case '/wishlist':
+        case 'wishlist':
           $('#wishlist').addClass('text-warning');
           break;
-        case '/cart':
+        case 'cart':
           $('#cart').addClass('text-warning');
           break;
-        case '/orders':
+        case 'orders':
           $('#orders').addClass('text-warning');
           break;
         default:

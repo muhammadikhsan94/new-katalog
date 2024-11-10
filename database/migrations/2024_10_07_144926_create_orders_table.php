@@ -15,12 +15,14 @@ return new class extends Migration
     {
         Schema::create('orders', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('item_id');
             $table->foreignId('user_id');
-            $table->integer('quantity');
-            $table->string('status');
+            $table->char('status',1)->default('0');
+            $table->bigInteger('subtotal');
+            $table->bigInteger('discount')->default('0');
+            $table->bigInteger('total');
+            $table->string('pengiriman');
+            $table->string('pembayaran');
             $table->timestamps();
-            $table->foreign('item_id')->references('id')->on('items');
             $table->foreign('user_id')->references('id')->on('users');
             $table->char('soft_delete',1)->default('0');
             $table->foreignId('updater_id',1)->nullable();

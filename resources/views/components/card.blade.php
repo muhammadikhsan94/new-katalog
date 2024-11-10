@@ -1,4 +1,4 @@
-@foreach ($items as $item)
+@forelse ($items as $item)
   <div class="col-md-2 col-6 mt-3 mx-0" aria-hidden="true">
     <div class="card border-1 border-light shadow-sm position-relative" role="button" onclick="redirectTo('/products/show/{{ $item->id }}')">
       <img src="{{ $item->photo }}" height="200px" class="card-img-top placeholder" alt="...">
@@ -21,7 +21,11 @@
       </div>
     </div>
   </div>
-@endforeach
+@empty
+<div class="col" aria-hidden="true">
+    <h4 class="text-muted">TIDAK ADA PRODUK</h4>
+</div>
+@endforelse
 {{-- @if ($items->hasPages())
   <div class="m-2">
     <div class="card-footer">

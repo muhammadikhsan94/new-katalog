@@ -28,7 +28,7 @@ class AuthController extends Controller
             'username' => $request->username,
             'email' => $request->email,
             'address' => '-',
-            'password' => md5($request->password),
+            'password' => \Hash::make($request->password),
             'role' => 'customer'
         ]);
             session()->flash('success', 'Berhasil Membuat Akun!');
@@ -45,9 +45,10 @@ class AuthController extends Controller
             'password' => 'required'
         ]);
 
+
         $data = User::where('soft_delete',0)->where('username', $request->username)->first();
         if($data) {
-            if($data->password == md5($request->password)) {
+            if(\Hash::check($request->password, $data->password)) {
                 Auth::loginUsingId($data->id);
                 return redirect('/admin/orders');
             } else {

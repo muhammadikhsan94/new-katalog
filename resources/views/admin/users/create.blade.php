@@ -39,21 +39,32 @@
                         <label for="email_verified_at" class="form-label">Email Verified at</label>
                         <input class="form-control" id="email_verified_at" type="text" placeholder="-" aria-label="Disabled input email_verified_at" disabled>
                     </div> --}}
-                    <input type="hidden" name="password">
                     <div class="form-group">
-                        <label for="new_password" class="form-label">New Password <small>(ignore if not change password)</small></label>
-                        <input type="password" class="form-control" id="new_password" name="new_password" placeholder="New Password" required>
+                        <label for="new_password" class="form-label">Password</label>
+                        <input type="password" class="form-control" id="password" name="password" placeholder="New Password" required>
                     </div>
                     <div class="form-group">
-                        <label for="confirm_new_password" class="form-label">Confirm New Password</label>
-                        <input type="password" class="form-control" id="confirm_new_password" name="confirm_new_password" placeholder="Confirm New Password" required>
+                        <label for="confirm_new_password" class="form-label">Confirm Password</label>
+                        <input type="password" class="form-control" id="confirm_password" name="confirm_password" placeholder="Confirm New Password" required>
                     </div>
 
-                    <label for="Role" class="form-label">Role</label>
-                    <select id="Role" class="form-select mb-5" name="role" aria-label="Default select example" required>
-                        <option value="customer" selected>Customer</option>
-                        <option value="admin">Admin</option>
-                    </select>
+                    <div class="form-group">
+                        <label for="Role" class="form-label">Role</label>
+                        <select id="Role" class="form-select mb-5" name="role" aria-label="Default select example" required>
+                            <option value="customer" selected>Customer</option>
+                            <option value="admin">Admin</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="Unit" class="form-label">Unit</label>
+                        <select id="Unit" class="form-select mb-5" name="id_unit" aria-label="Default select example">
+                            <option value="" selected disabled>Pilih</option>
+                            @foreach ($unit as $item)
+                                <option value="{{ $item->id }}">{{ $item->name }}</option>
+                            @endforeach
+                        </select>
+                    </div>
 
                     <div class="modal-footer">
                         <button type="submit" class="btn btn-success float-right">Submit</button>
