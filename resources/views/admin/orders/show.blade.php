@@ -12,7 +12,7 @@
                     <a name="status" class="border-0 bg-transparent btn" href="{{ route('order.admin.changeStatus', [$orders->id, 'verif']) }}" onclick="return confirm('Apakah anda ingin memverifikasi pesanan berikut ?')" title="Verifikasi" alt="Verifikasi"><i class="fas fa-check fa-lg text-success"></i> </a>
                     <a name="status" class="border-0 bg-transparent btn" href="{{ route('order.admin.changeStatus', [$orders->id, 'failed']) }}" onclick="return confirm('Apakah anda ingin membatalkan pesanan berikut ?')" title="Batalkan" alt="Batalkan"><i class="fas fa-times fa-lg text-danger"></i> </a>
                     @endif
-                    @if ($orders->status == 1)
+                    @if ($orders->status == 1 && !is_null($orders->payment_photo))
                     <a name="status" class="border-0 bg-transparent btn" href="{{ route('order.admin.changeStatus', [$orders->id, 'payment']) }}" onclick="return confirm('Apakah anda yakin pesanan ini sudah dibayarkan ?')" title="Sudah Bayar" alt="Sudah Bayar"><i class="fas fa-check fa-lg text-warning"></i> </a>
                     @endif
                     @if ($orders->status == 2)
@@ -77,21 +77,21 @@
                             <tr>
                                 <th>Status</th>
                                 @if ($orders->status == 4)
-                                    <td class="fst-italic">Pesanan Selesai</td>
+                                    <td class="font-italic text-success">Pesanan Selesai</td>
                                 @elseif (($orders->status == 1) )
                                     @if(is_null($orders->payment_photo))
-                                    <td class="fst-italic text-warning">Menunggu Pembayaran</td>
+                                    <td class="font-italic text-warning">Menunggu Pembayaran</td>
                                     @else
-                                    <td class="fst-italic text-warning">Menunggu Validasi Pembayaran</td>
+                                    <td class="font-italic text-warning">Menunggu Validasi Pembayaran</td>
                                     @endif
                                 @elseif (($orders->status == 2) )
-                                    <td class="fst-italic">Pesanan Sedang Dikemas</td>
+                                    <td class="font-italic text-primary">Pesanan Sedang Dikemas</td>
                                 @elseif (($orders->status == 3) )
-                                    <td class="text-dark fst-italic">Pesanan Dalam Proses Pengiriman</td>
+                                    <td class="text-info font-italic">Pesanan Dalam Proses Pengiriman</td>
                                 @elseif (($orders->status == 0) )
-                                    <td class="text-muted fst-italic">Menunggu Verifikasi</td>
+                                    <td class="text-muted font-italic">Menunggu Verifikasi</td>
                                 @else
-                                    <td class="text-danger fst-italic">Pesanan Dibatalkan</td>
+                                    <td class="text-danger font-italic">Pesanan Dibatalkan</td>
                                 @endif
                             </tr>
                             <tr>

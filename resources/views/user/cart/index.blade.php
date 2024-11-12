@@ -161,12 +161,14 @@
                                     <h6>Jl. Sutan Jamil No.29, Gedong Meneng, Kec. Rajabasa, Kota Bandar Lampung, Lampung</h6>
                                 </div>
                             </div>
+                            @if(!is_null(auth()->user()->id_unit))
                             <div class="mt-4" id="kirimKeUnit" style="text-align: justify">
                                 <div class="d-flex justify-content-between">
                                     <h6 class="me-5">Kirim ke Unit:</h6>
-                                    <h6>{{ auth()->user()->unit->name }}</h6>
+                                    <h6>{{ auth()->user()->unit->name ?? "-" }}</h6>
                                 </div>
                             </div>
+                            @endif
                             <div class="mt-4" id="kirimKeRumah" style="text-align: justify">
                                 <input type="hidden" id="address" value="{{ auth()->user()->address }}">
                                 <div class="d-flex justify-content-between">
