@@ -18,12 +18,42 @@ class BannerSeeder extends Seeder
         $items = [
             [
                 'id' => '1',
-                'image_url' => 'storage/images/bg-1.jpg'
+                'image_url' => 'images/banner/1.jpg'
 
             ],
             [
                 'id' => '2',
-                'image_url' => 'storage/images/bg-3.jpg'
+                'image_url' => 'images/banner/2.jpg'
+
+            ],
+            [
+                'id' => '3',
+                'image_url' => 'images/banner/3.jpg'
+
+            ],
+            [
+                'id' => '4',
+                'image_url' => 'images/banner/4.jpg'
+
+            ],
+            [
+                'id' => '5',
+                'image_url' => 'images/banner/5.jpg'
+
+            ],
+            [
+                'id' => '6',
+                'image_url' => 'images/banner/6.jpg'
+
+            ],
+            [
+                'id' => '7',
+                'image_url' => 'images/banner/7.jpg'
+
+            ],
+            [
+                'id' => '8',
+                'image_url' => 'images/banner/8.jpg'
 
             ],
         ];
