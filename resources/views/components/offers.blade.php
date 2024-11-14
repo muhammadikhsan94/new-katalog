@@ -1,7 +1,7 @@
 <div class="row">
     <div class="col-md-6">
         <div class="product-offer mb-30" style="height: 300px;">
-            <img class="img-fluid" src="storage/images/offer-1.jpg" alt="">
+            <img class="img-fluid" src="images/bg.jpeg" alt="">
             <div class="offer-text">
                 <h6 class="text-white text-uppercase">Save 20%</h6>
                 <h3 class="text-white mb-3">Special Offer</h3>
@@ -11,7 +11,7 @@
     </div>
     <div class="col-md-6">
         <div class="product-offer mb-30" style="height: 300px;">
-            <img class="img-fluid" src="storage/images/offer-2.jpg" alt="">
+            <img class="img-fluid" src="images/bg.jpeg" alt="">
             <div class="offer-text">
                 <h6 class="text-white text-uppercase">Save 20%</h6>
                 <h3 class="text-white mb-3">Special Offer</h3>
