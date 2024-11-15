@@ -49,7 +49,7 @@ Route::get('/products', function() {
 });
 Route::get('/products/{params}', function(string $params) {
     $category = DB::table('categories')->where('title', $params)->first();
-    $items = DB::table('items')->where('category_id', $category->id)->get();
+    $items = DB::table('items')->where('soft_delete',0)->where('category_id', $category->id)->get();
     if (!sizeof($items)) {
         return redirect('/');
     }

@@ -23,7 +23,11 @@ class ItemController extends Controller
 
     public function show(string $id)
     {
-        $items = Item::get();
+        $items = Item::with('category')->where('soft_delete',0)->first();
+        if(!$items) {
+            session()->flash('error', 'Data tidak ditemukan!');
+            return redirect()->back();
+        }
         return view('admin.products.show',
             [
                 'id' => $id,
