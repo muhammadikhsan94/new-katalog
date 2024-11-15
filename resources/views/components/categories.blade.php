@@ -7,9 +7,9 @@
                 <a class="text-decoration-none text-secondary" href="{{ url('products/'.$item->title) }}">
                     <div class="cat-item d-flex bg-white align-items-center mb-4">
                         <div class="overflow-hidden" style="width: 100px; height: 100px;">
-                            <img class="img-fluid placeholder placeholder-glow" src="{{ $item->photo_url }}" alt="">
+                            <img class="img-fluid h-100" src="{{ $item->photo_url }}" alt="">
                         </div>
-                        <div class="flex-fill m-2">
+                        <div class="flex-fill m-3">
                             <h6>{{ $item->title }}</h6>
                             <small class="text-body">{{ count($item->items) }} Items</small>
                         </div>
