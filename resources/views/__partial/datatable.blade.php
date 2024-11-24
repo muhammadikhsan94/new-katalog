@@ -9,6 +9,7 @@
     $(document).ready( function () {
         $('#table-data').DataTable({
             processing: true,
+            ordering: false,
             "language": {
                 "decimal":        "",
                 "emptyTable":     "Tidak ada data pada tabel",

@@ -22,7 +22,6 @@ class Order extends Model
     public function updater() {
         return $this->belongsTo(User::class, 'updater_id');
     }
-    use HasFactory;
 
     protected $table = 'orders';
     public $timestamps = true;

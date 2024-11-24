@@ -18,7 +18,7 @@ class OrderController extends Controller
     public function index()
     {
         // mengambil data dari table orders
-        $orders = Order::with(['User'])->where('soft_delete',0)->orderBy('updated_at','DESC')->orderBy('status')->get();
+        $orders = Order::with(['User'])->where('soft_delete',0)->orderBy('status','ASC')->orderBy('updated_at','DESC')->get();
         $pendingOrders = DB::table('orders')->where('status', 'pending')->get();
         return view('admin.orders.index', [
             'orders' => $orders,

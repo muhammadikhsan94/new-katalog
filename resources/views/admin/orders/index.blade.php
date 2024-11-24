@@ -28,6 +28,7 @@
                         <thead>
                             <tr>
                                 <th>User</th>
+                                <th>Invoice</th>
                                 <th>Quantity</th>
                                 <th>Total Price</th>
                                 <th>Date Transaction</th>
@@ -40,6 +41,7 @@
                             @foreach ($orders as $order)
                                 <tr>
                                     <td><a class="link-dark" href="/admin/users/show/{{ $order->user->id }}">{{ $order->user->username }}</a></td>
+                                    <td>{{ $order->invoice }}</td>
                                     <td>{{ array_sum(array_column($order->items->toArray(), 'quantity')) }}</td>
                                     <td>Rp{{ number_format($order->total,2, ',', '.') }}</td>
                                     <td>{{ TglWaktuIndonesia($order->created_at) }}</td>

@@ -100,6 +100,13 @@
             <div class="col">
                 <form action="{{ route('order.cust.payment', $orders->id) }}" method="POST" enctype="multipart/form-data">
                     @csrf
+                    @if($orders->pembayaran == 'qris')
+                    <div class="mb-3">
+                        <label class="form-label me-5">Scan QrCode</label>
+                        <img src="{{ asset('images/qris.jpg') }}" class="img-responsive" style="height: 400px" />
+                    </div>
+                    @endif
+
                     <div class="mb-3">
                         <label class="form-label">Payment Photo</label>
                         <input type="file" class="form-control" name="payment_photo" accept="image/png, image/gif, image/jpeg" required>
