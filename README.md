@@ -1,14 +1,3 @@
-# NIKKY Fashion Shop
-
-Ini adalah aplikasi berbasis website yang dapat digunakan untuk menjual barang secara online
-
-| Table of Contents  |
-| :----------------  |
-| <a href="#Feature">Feature</a>     |
-| <a href="#Development">Development</a>     |
-
-<!-- | <a href="#Technology">Technology</a>     | -->
-
 ## Feature
 
 Aplikasi ini menyediakan fitur sebagai berikut:
@@ -29,8 +18,8 @@ Aplikasi ini menyediakan fitur sebagai berikut:
 ## Development
 
 ```bash
-git clone
-cd fashion-shop-nikky
+git clone https://github.com/muhammadikhsan94/new-katalog
+cd new-katalog
 ``` 
 
 ```bash
