@@ -18,7 +18,7 @@ Aplikasi ini menyediakan fitur sebagai berikut:
 ## Development
 
 ```bash
-git clone https://github.com/muhammadikhsan94/new-katalog
+git clone https://github.com/muhammadikhsan94/new-katalog.git
 cd new-katalog
 ``` 
 
