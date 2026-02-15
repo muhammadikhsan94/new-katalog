@@ -12,7 +12,7 @@ class ItemOrder extends Model
     protected $table = 'item_orders';
     public $timestamps = true;
     protected $fillable = [
-        'item_id', 'order_id', 'quantity','harga','soft_delete'
+        'item_id', 'order_id', 'quantity','harga','ukuran','soft_delete'
     ];
 
     public function item()

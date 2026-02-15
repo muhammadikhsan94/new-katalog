@@ -119,6 +119,7 @@
                             <tr>
                                 <th width="5%">Photo</th>
                                 <th>Product</th>
+                                <th>Ukuran</th>
                                 <th class="text-center">Stock</th>
                                 <th class="text-center">Quantity</th>
                                 <th class="text-right">Price</th>
@@ -131,7 +132,8 @@
                                 <tr>
                                     <td width="5%"><img src="{{ $item->item->photo }}" class="img-fluid"></td>
                                     <td class="align-middle"><a href="/products/show/{{$item->item_id}}">{{ $item->item->name }}</a></td>
-                                    <td class="text-center align-middle">{{ $item->item->stock }}</td>
+                                    <td class="align-middle">{{ $item->ukuran ?? '-' }}</td>
+                                    <td class="text-center align-middle">{{ $item->item->variants->where('name', $item->ukuran)->first()->stock ?? '-' }}</td>
                                     <td class="text-center align-middle">{{ $item->quantity }}</td>
                                     <td class="text-right align-middle">{{ number_to_currency($item->harga,2) }}</td>
                                     <td class="text-right align-middle">{{ number_to_currency(($item->harga * $item->quantity),2) }}</td>
@@ -151,7 +153,7 @@
                                 </tr>
                             @empty
                                 <tr class="align-middle">
-                                    <th colspan="5" class="text-center">Empty Data</th>
+                                    <th colspan="6" class="text-center">Empty Data</th>
                                 </tr>
                             @endforelse
                         </tbody>

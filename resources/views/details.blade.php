@@ -35,8 +35,37 @@
                         <small class="me-1">{{ $item->rating }}</small>
                         <small>({{ $item->sold }})</small>
                     </div>
-                    <h3 class="font-weight-semi-bold mb-4">Rp{{ number_format((auth()->check() && auth()->user()->a_koperasi == 1 ? $item->price - $item->discount_koperasi : $item->price),2, ',', '.') }}</h3>
-                    <p class="mb-4">Stock: {{ $item->stock }} Pcs</p>
+
+                    @if($variants->count() > 0)
+                        {{-- Harga ditampilkan berdasarkan variant yang dipilih --}}
+                        <h3 class="font-weight-semi-bold mb-2" id="displayPrice">
+                            Rp{{ number_format((auth()->check() && auth()->user()->a_koperasi == 1 ? $variants->first()->price - $item->discount_koperasi : $variants->first()->price),2, ',', '.') }}
+                        </h3>
+                        <p class="mb-2" id="displayStock">Stock: {{ $variants->first()->stock }} Pcs</p>
+
+                        {{-- Pilihan Ukuran --}}
+                        <div class="mb-3">
+                            <strong class="me-2">Ukuran:</strong>
+                            <div class="d-inline-flex flex-wrap gap-2 mt-1">
+                                @foreach($variants as $index => $variant)
+                                    <button type="button"
+                                        class="btn btn-sm rounded-pill variant-btn {{ $index == 0 ? 'btn-warning' : 'btn-outline-warning' }}"
+                                        data-variant-id="{{ $variant->id }}"
+                                        data-variant-price="{{ $variant->price }}"
+                                        data-variant-stock="{{ $variant->stock }}"
+                                        data-variant-name="{{ $variant->name }}"
+                                        data-discount="{{ $item->discount_koperasi }}"
+                                        onclick="selectVariant(this)">
+                                        {{ $variant->name }}
+                                    </button>
+                                @endforeach
+                            </div>
+                        </div>
+                    @else
+                        <h3 class="font-weight-semi-bold mb-4">Rp{{ number_format((auth()->check() && auth()->user()->a_koperasi == 1 ? $item->price - $item->discount_koperasi : $item->price),2, ',', '.') }}</h3>
+                        <p class="mb-4">Stock: {{ $item->stock }} Pcs</p>
+                    @endif
+
                     <div class="container-fluid">
                         <div class="row">
                             <div class="col">
@@ -44,6 +73,9 @@
                                     {{ csrf_field() }}
                                     <input type="hidden" name="user_id" value="{{ Auth::user()->id ?? null }}">
                                     <input type="hidden" name="item_id" value="{{ $item->id }}">
+                                    @if($variants->count() > 0)
+                                        <input type="hidden" name="item_variant_id" id="selectedVariantId" value="{{ $variants->first()->id }}">
+                                    @endif
                                     <div class="d-flex align-items-center mb-4 pt-2">
                                         <div class="input-group quantity mr-3" style="width: 130px;">
                                             <div class="input-group-btn">
@@ -51,7 +83,7 @@
                                                     <i class="fa fa-minus"></i>
                                                 </button>
                                             </div>
-                                            <input type="text" class="form-control bg-light border-0 text-center" id="quantity" name="quantity" value="1" min="1" max="{{ $item->stock }}" required>
+                                            <input type="text" class="form-control bg-light border-0 text-center" id="quantity" name="quantity" value="1" min="1" max="{{ $variants->count() > 0 ? $variants->first()->stock : $item->stock }}" required>
                                             <div class="input-group-btn">
                                                 <button class="btn btn-warning rounded-0 btn-plus" type="button" onclick="let current = $('#quantity').val(); $('#quantity').val(parseInt(current)+1);">
                                                     <i class="fa fa-plus"></i>
@@ -110,41 +142,28 @@
                         </div>
                         <div class="tab-pane fade py-4 px-2" id="nav-profile" role="tabpanel" aria-labelledby="nav-profile-tab" tabindex="0">
                             <h4 class="mb-3">Additional Information</h4>
-                            <p>Eos no lorem eirmod diam diam, eos elitr et gubergren diam sea. Consetetur vero aliquyam invidunt duo dolores et duo sit. Vero diam ea vero et dolore rebum, dolor rebum eirmod consetetur invidunt sed sed et, lorem duo et eos elitr, sadipscing kasd ipsum rebum diam. Dolore diam stet rebum sed tempor kasd eirmod. Takimata kasd ipsum accusam sadipscing, eos dolores sit no ut diam consetetur duo justo est, sit sanctus diam tempor aliquyam eirmod nonumy rebum dolor accusam, ipsum kasd eos consetetur at sit rebum, diam kasd invidunt tempor lorem, ipsum lorem elitr sanctus eirmod takimata dolor ea invidunt.</p>
-                            <div class="row">
-                                <div class="col-md-6">
-                                    <ul class="list-group list-group-flush">
-                                        <li class="list-group-item px-0">
-                                            Sit erat duo lorem duo ea consetetur, et eirmod takimata.
-                                        </li>
-                                        <li class="list-group-item px-0">
-                                            Amet kasd gubergren sit sanctus et lorem eos sadipscing at.
-                                        </li>
-                                        <li class="list-group-item px-0">
-                                            Duo amet accusam eirmod nonumy stet et et stet eirmod.
-                                        </li>
-                                        <li class="list-group-item px-0">
-                                            Takimata ea clita labore amet ipsum erat justo voluptua. Nonumy.
-                                        </li>
-                                      </ul>
-                                </div>
-                                <div class="col-md-6">
-                                    <ul class="list-group list-group-flush">
-                                        <li class="list-group-item px-0">
-                                            Sit erat duo lorem duo ea consetetur, et eirmod takimata.
-                                        </li>
-                                        <li class="list-group-item px-0">
-                                            Amet kasd gubergren sit sanctus et lorem eos sadipscing at.
-                                        </li>
-                                        <li class="list-group-item px-0">
-                                            Duo amet accusam eirmod nonumy stet et et stet eirmod.
-                                        </li>
-                                        <li class="list-group-item px-0">
-                                            Takimata ea clita labore amet ipsum erat justo voluptua. Nonumy.
-                                        </li>
-                                      </ul>
-                                </div>
-                            </div>
+                            @if($variants->count() > 0)
+                            <table class="table table-bordered">
+                                <thead>
+                                    <tr>
+                                        <th>Ukuran</th>
+                                        <th>Harga</th>
+                                        <th>Stok</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach($variants as $variant)
+                                    <tr>
+                                        <td>{{ $variant->name }}</td>
+                                        <td>Rp{{ number_format($variant->price, 2, ',', '.') }}</td>
+                                        <td>{{ $variant->stock }} Pcs</td>
+                                    </tr>
+                                    @endforeach
+                                </tbody>
+                            </table>
+                            @else
+                            <p>Eos no lorem eirmod diam diam, eos elitr et gubergren diam sea. Consetetur vero aliquyam invidunt duo dolores et duo sit. Vero diam ea vero et dolore rebum, dolor rebum eirmod consetetur invidunt sed sed et, lorem duo et eos elitr, sadipscing kasd ipsum rebum diam.</p>
+                            @endif
                         </div>
                     </div>
                 </div>
@@ -228,4 +247,43 @@
 
     <!-- Back to Top -->
     <a href="#" class="btn btn-warning back-to-top rounded-0 "><i class="fa fa-angle-double-up"></i></a>
+
+    @if($variants->count() > 0)
+    <script>
+        var isKoperasi = {{ auth()->check() && auth()->user()->a_koperasi == 1 ? 'true' : 'false' }};
+
+        function selectVariant(btn) {
+            // Update tombol aktif
+            document.querySelectorAll('.variant-btn').forEach(function(b) {
+                b.classList.remove('btn-warning');
+                b.classList.add('btn-outline-warning');
+            });
+            btn.classList.remove('btn-outline-warning');
+            btn.classList.add('btn-warning');
+
+            var price = parseInt(btn.dataset.variantPrice);
+            var stock = parseInt(btn.dataset.variantStock);
+            var discount = parseInt(btn.dataset.discount) || 0;
+            var variantId = btn.dataset.variantId;
+
+            // Update harga
+            var displayPrice = isKoperasi ? price - discount : price;
+            document.getElementById('displayPrice').textContent = 'Rp' + numberFormat(displayPrice);
+
+            // Update stok
+            document.getElementById('displayStock').textContent = 'Stock: ' + stock + ' Pcs';
+
+            // Update hidden input variant id
+            document.getElementById('selectedVariantId').value = variantId;
+
+            // Update max quantity
+            document.getElementById('quantity').setAttribute('max', stock);
+            document.getElementById('quantity').value = 1;
+        }
+
+        function numberFormat(num) {
+            return num.toFixed(2).replace('.', ',').replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+        }
+    </script>
+    @endif
 @endsection

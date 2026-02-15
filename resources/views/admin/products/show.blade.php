@@ -12,8 +12,8 @@
                 </div>
             </div>
             <div class="card-body">
-                @foreach ($items as $item)
-                @if ($item->id == $id)
+                {{-- @foreach ($items as $item) --}}
+                {{-- @if ($items->id == $id) --}}
                     <table class="table">
                     <thead>
                         <tr>
@@ -24,59 +24,84 @@
                     <tbody>
                         <tr>
                         <th scope="row">Photo</th>
-                        <td><img src="{{ $item->photo }}" width="150px" alt=""></td>
+                        <td><img src="{{ $items->photo }}" width="150px" alt=""></td>
                         </tr>
                         <tr>
                         <th scope="row">ID</th>
-                        <td>{{ $item->id }}</td>
+                        <td>{{ $items->id }}</td>
                         </tr>
                         <tr>
                         <th scope="row">Name</th>
-                        <td>{{ $item->name }}</td>
+                        <td>{{ $items->name }}</td>
                         </tr>
                         <tr>
                         <th scope="row">Description</th>
-                        <td>{{ $item->description }}</td>
+                        <td>{{ $items->description }}</td>
                         </tr>
                         <tr>
                         <th scope="row">Category</th>
-                        <td>{{ $item->category->title }}</td>
+                        <td>{{ $items->category->title }}</td>
                         </tr>
                         <tr>
                         <th scope="row">Rating</th>
-                        <td>{{ $item->rating }}</td>
+                        <td>{{ $items->rating }}</td>
                         </tr>
                         <tr>
                         <th scope="row">Review</th>
-                        <td>{{ $item->reviewer ?? "-" }}</td>
+                        <td>{{ $items->reviewer ?? "-" }}</td>
                         </tr>
                         <tr>
                         <th scope="row">Stock</th>
-                        <td>{{ $item->stock }}</td>
+                        <td>{{ $items->stock }}</td>
                         </tr>
                         <tr>
                         <th scope="row">Price</th>
-                        <td>Rp</span>{{ number_format($item->price,2, ',', '.') }}</td>
+                        <td>Rp</span>{{ number_format($items->price,2, ',', '.') }}</td>
                         </tr>
                         <tr>
                         <th scope="row">Sold</th>
-                        <td>{{ $item->sold }}</td>
+                        <td>{{ $items->sold }}</td>
                         </tr>
+                        @if($items->variants && $items->variants->count() > 0)
+                        <tr>
+                        <th scope="row">Ukuran & Harga</th>
+                        <td>
+                            <table class="table table-sm table-bordered mb-0">
+                                <thead class="bg-light">
+                                    <tr>
+                                        <th>Ukuran</th>
+                                        <th>Harga</th>
+                                        <th>Stok</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach($items->variants as $variant)
+                                    <tr>
+                                        <td>{{ $variant->name }}</td>
+                                        <td>Rp{{ number_format($variant->price,2, ',', '.') }}</td>
+                                        <td>{{ $variant->stock }}</td>
+                                    </tr>
+                                    @endforeach
+                                </tbody>
+                            </table>
+                        </td>
+                        </tr>
+                        @endif
                         <tr>
                         <th scope="row">Created at</th>
-                        <td>{{ $item->created_at }}</td>
+                        <td>{{ $items->created_at }}</td>
                         </tr>
                         <tr>
                         <th scope="row">Update at</th>
-                        <td>{{ $item->updated_at }}</td>
+                        <td>{{ $items->updated_at }}</td>
                         </tr>
                     </tbody>
                     </table>
                     <div class="float-end">
-                    <a href="/admin/products/edit/{{ $item->id }}"><button type="button" class="btn btn-primary"><i class="fas fa-pen-fill"></i> Edit</button></a>
+                    <a href="/admin/products/edit/{{ $items->id }}"><button type="button" class="btn btn-primary"><i class="fas fa-pen-fill"></i> Edit</button></a>
                     </div>
-                    @endif
-                @endforeach
+                    {{-- @endif --}}
+                {{-- @endforeach --}}
             </div>
         </div>
     </div>

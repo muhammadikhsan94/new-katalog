@@ -51,25 +51,32 @@
                         <tbody class="align-middle">
                            @foreach ($carts as $cart)
                             @php
+                                $cartPrice = $cart->variant ? $cart->variant->price : $cart->item->price;
+                                $cartStock = $cart->variant ? $cart->variant->stock : $cart->item->stock;
                                 $discount = auth()->user()->a_koperasi == 1 ? $discount+($cart->quantity * $cart->item->discount_koperasi) : $discount;
                             @endphp
                             <tr>
                                 <td class="align-middle"><img src="{{ $cart->item->photo }}" alt="" style="width: 50px;">
                                     <a href="/products/show/{{ $cart->item_id }}" class="text-decoration-none text-secondary">{{ mb_strimwidth($cart->item->name, 0, 30, "...") }}</a>
+                                    @if($cart->variant)
+                                        <br><small class="text-muted">Ukuran: {{ $cart->variant->name }}</small>
+                                    @endif
                                 </td>
-                                <td class="align-middle">Rp{{ number_format($cart->item->price,2, ',', '.') }}</td>
+                                <td class="align-middle">Rp{{ number_format($cartPrice,2, ',', '.') }}</td>
                                 <td class="align-middle m-auto">
                                     <div class="d-flex align-items-center justify-content-center">
                                     <form action="/carts/update" method="post">
                                         {{ csrf_field() }}
                                         <input type="hidden" name="item_id" value="{{ $cart->item_id }}">
+                                        <input type="hidden" name="cart_id" value="{{ $cart->id }}">
+                                        <input type="hidden" name="item_variant_id" value="{{ $cart->item_variant_id }}">
                                         <div class="input-group quantity" style="width: 130px;">
                                             <div class="input-group-btn">
                                                 <button type="submit" value='-1' name="minus" class="btn btn-warning rounded-0 btn-minus">
                                                     <i class="fa fa-minus"></i>
                                                 </button>
                                             </div>
-                                            <input type="number" name="quantity" class="form-control bg-light border-0 text-center" value="{{ $cart->quantity > $cart->item->stock ? $cart->item->stock : $cart->quantity }}">
+                                            <input type="number" name="quantity" class="form-control bg-light border-0 text-center" value="{{ $cart->quantity > $cartStock ? $cartStock : $cart->quantity }}">
                                             <div class="input-group-btn">
                                                 <button type="submit" value='1' class="btn btn-warning rounded-0 btn-plus" name="plus">
                                                     <i class="fa fa-plus"></i>
@@ -78,8 +85,8 @@
                                         </div>
                                     </form>
                                 </td>
-                                <td class="align-middle">Rp{{ number_format($cart->item->price * $cart->quantity,2, ',', '.') }}</td>
-                                <td class="align-middle"><a class="btn btn-sm btn-danger rounded-0" href="/carts/delete?item_id={{$cart->item_id}}"><i class="fa fa-times"></i></a></td>
+                                <td class="align-middle">Rp{{ number_format($cartPrice * $cart->quantity,2, ',', '.') }}</td>
+                                <td class="align-middle"><a class="btn btn-sm btn-danger rounded-0" href="/carts/delete?cart_id={{$cart->id}}"><i class="fa fa-times"></i></a></td>
                             </tr>
                            @endforeach
                         </tbody>

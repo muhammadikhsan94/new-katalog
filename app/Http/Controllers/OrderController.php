@@ -52,7 +52,12 @@ class OrderController extends Controller
             return redirect()->back();
         }
 
-        $items = \App\Models\ItemOrder::with('item')->where('order_id', $orders->id)->orderBy('id')->get();
+        // tampilkan data item yang dipesan berdasarkan ukuran
+        $items = \App\Models\ItemOrder::with('item.variants')
+            ->where('order_id', $orders->id)
+            ->orderBy('id')
+            ->get();
+
         $totals = 0;
         foreach($items AS $item) {
             $totals += ($item->harga * $item->quantity);
@@ -99,8 +104,9 @@ class OrderController extends Controller
 
                 foreach($items AS $item) {
                     $product = \App\Models\Item::findOrFail($item->item_id);
+                    $variant = \App\Models\ItemVariant::where('item_id', $item->item_id)->where('name', $item->ukuran)->first();
 
-                    if($product->stock < $item->quantity) {
+                    if($variant->stock < $item->quantity) {
                         session()->flash('error', 'Terdapat Item Yang Out Of Stock!');
                         return redirect()->back();
                     }
@@ -109,8 +115,11 @@ class OrderController extends Controller
                 foreach($items AS $item) {
                     $product = \App\Models\Item::findOrFail($item->item_id);
                     $product->sold += $item->quantity;
-                    $product->stock -= $item->quantity;
                     $product->save();
+
+                    $variant = \App\Models\ItemVariant::where('item_id', $item->item_id)->where('name', $item->ukuran)->first();
+                    $variant->stock -= $item->quantity;
+                    $variant->save();
                 }
 
                 if($orders->pembayaran == 'cash') {

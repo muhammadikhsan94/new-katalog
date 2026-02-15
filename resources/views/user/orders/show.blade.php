@@ -128,6 +128,7 @@
                             <tr>
                                 <th width="5%">Photo</th>
                                 <th>Product</th>
+                                <th>Ukuran</th>
                                 <th class="text-end">Price</th>
                                 <th class="text-end">Quantity</th>
                                 <th class="text-end">Subtotal</th>
@@ -138,20 +139,21 @@
                                 <tr class="align-middle">
                                     <td width="5%"><img src="{{ $item->item->photo }}" class="img-fluid"></td>
                                     <td><a href="/products/show/{{$item->item_id}}">{{ $item->item->name }}</a></td>
+                                    <td>{{ $item->ukuran ?? '-' }}</td>
                                     <td class="text-end">{{ number_to_currency($item->harga,2) }}</td>
                                     <td class="text-end">{{ $item->quantity }}</td>
                                     <td class="text-end">{{ number_to_currency(($item->harga * $item->quantity),2) }}</td>
                                 </tr>
                             @empty
                                 <tr class="align-middle">
-                                    <th colspan="5" class="text-center">Empty Data</th>
+                                    <th colspan="6" class="text-center">Empty Data</th>
                                 </tr>
                             @endforelse
                         </tbody>
                         @if($items->count() > 0)
                         <tfoot>
                             <tr>
-                                <th colspan="3">TOTAL</th>
+                                <th colspan="4">TOTAL</th>
                                 <th class="text-end">{{ array_sum(array_column($items->toArray(), 'quantity')) }}</th>
                                 <th class="text-end">{{ number_to_currency( $totals, 2 ) }}</th>
                             </tr>

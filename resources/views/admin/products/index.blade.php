@@ -44,8 +44,9 @@
                                     <td class="py-2">{{ $item->category->title ?? "-" }}</td>
                                     <td class="py-2">{{ $item->rating }}</td>
                                     <td class="py-2">{{ $item->reviewer ?? 0 }}</td>
-                                    <td class="py-2">{{ $item->stock }}</td>
-                                    <td class="py-2">Rp</span>{{ number_format($item->price,2, ',', '.') }}</td>
+                                    <td class="py-2">{{ array_sum($item->variants->pluck('stock')->toArray()) ?? 0 }}</td>
+                                    <!-- rentang harga -->
+                                    <td class="py-2">{{ $item->variants->count() > 1 ? number_without_currency($item->variants->min('price') ?? 0, 0) . " s/d " . number_without_currency($item->variants->max('price') ?? 0, 0) : number_without_currency($item->variants->first()->price ?? 0, 0) }}</td>
                                     <td class="py-2">{{ $item->sold }}</td>
                                     <td class="py-2">{{ $item->updated_at }}</td>
                                     <td class="py-2 front">
