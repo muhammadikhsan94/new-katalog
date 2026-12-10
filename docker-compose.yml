@@ -1,0 +1,26 @@
+name: katalog
+
+services:
+  katalog-app:
+    image: ghcr.io/muhammadikhsan94/new-katalog:${IMAGE_TAG:-latest}
+    container_name: katalog-app
+    restart: unless-stopped
+    env_file: .env
+    mem_limit: 384m
+    volumes:
+      - storage:/var/www/html/storage/app
+      - sessions:/var/www/html/storage/framework/sessions
+    networks: [proxy, db]
+    logging:
+      driver: json-file
+      options: { max-size: "10m", max-file: "3" }
+
+volumes:
+  storage:
+    name: katalog_storage
+  sessions:
+    name: katalog_sessions
+
+networks:
+  proxy: { external: true }
+  db: { external: true }
